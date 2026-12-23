@@ -1,0 +1,21 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Activity": {},
+    "Balance": {},
+    "Balance %@. Income %@. Expenses %@.": {},
+    "Budgets": {},
+    "Categories": {},
+    "Dismiss": {},
+    "Expenses": {},
+    "Home": {},
+    "Income": {},
+    "Next month": {},
+    "Nothing has been deleted. Free some storage space if needed, then try again.": {},
+    "Previous month": {},
+    "Retry": {},
+    "Settings": {},
+    "Your ledger could not be opened": {}
+  },
+  "version": "1.0"
+}
