@@ -1,0 +1,11 @@
+{
+  "configurations": [{ "id": "6B0E3C52-7D0B-4C57-9A55-0D8C1B7E1A01", "name": "Default", "options": {} }],
+  "defaultOptions": { "testTimeoutsEnabled": true },
+  "testTargets": [
+    { "target": { "containerPath": "container:LedgerKit", "identifier": "LedgerDomainTests", "name": "LedgerDomainTests" } },
+    { "target": { "containerPath": "container:LedgerKit", "identifier": "LedgerDataTests", "name": "LedgerDataTests" } },
+    { "target": { "containerPath": "container:PocketLedger.xcodeproj", "identifier": "B10000000000000000000024", "name": "PocketLedgerTests" } },
+    { "target": { "containerPath": "container:PocketLedger.xcodeproj", "identifier": "B10000000000000000000029", "name": "PocketLedgerUITests" } }
+  ],
+  "version": 1
+}

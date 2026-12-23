@@ -1,0 +1,3 @@
+PRODUCT_BUNDLE_IDENTIFIER = com.imranishaq.pocketledger.tests
+TEST_HOST = $(BUILT_PRODUCTS_DIR)/PocketLedger.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PocketLedger
+BUNDLE_LOADER = $(TEST_HOST)

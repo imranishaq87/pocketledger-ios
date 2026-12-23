@@ -1,0 +1,32 @@
+included:
+  - PocketLedger
+  - PocketLedgerTests
+  - PocketLedgerUITests
+  - LedgerKit/Sources
+  - LedgerKit/Tests
+  - LedgerKit/Package.swift
+custom_rules:
+  domain_imports:
+    name: "Domain imports only Foundation"
+    included: "LedgerKit/Sources/LedgerDomain/.*\\.swift"
+    regex: "^\\s*(@\\w+\\s+)?import\\s+(SwiftUI|SwiftData|LedgerData|UIKit|Combine)\\b"
+    message: "LedgerDomain may import Foundation only."
+    severity: error
+  data_imports:
+    name: "Data layer imports"
+    included: "LedgerKit/Sources/LedgerData/.*\\.swift"
+    regex: "^\\s*(@\\w+\\s+)?import\\s+(SwiftUI|UIKit|Combine)\\b"
+    message: "LedgerData must not import UI frameworks."
+    severity: error
+  app_persistence_imports:
+    name: "App does not import persistence"
+    included: "PocketLedger/(Features|Presentation|DesignSystem)/.*\\.swift"
+    regex: "^\\s*(@\\w+\\s+)?import\\s+(SwiftData|LedgerData|UIKit|Combine)\\b"
+    message: "Only App/ composes persistence."
+    severity: error
+  app_root_swiftdata:
+    name: "App root does not use SwiftData"
+    included: "PocketLedger/App/.*\\.swift"
+    regex: "^\\s*import\\s+(SwiftData|UIKit|Combine)\\b"
+    message: "SwiftData stays inside LedgerData."
+    severity: error
