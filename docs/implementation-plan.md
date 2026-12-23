@@ -1,6 +1,6 @@
 # Implementation plan, phases 2 to 5
 
-Specification: [android-audit.md](android-audit.md). Design: [architecture.md](architecture.md). Each task ends with its check passing and no new warnings. Run only the listed check during a task; the full suite runs at the gates.
+Current state and next step: [handover.md](handover.md). Specification: [android-audit.md](android-audit.md). Design: [architecture.md](architecture.md). Each task ends with its check passing and no new warnings. Run only the listed check during a task; the full suite runs at the gates.
 
 Short names for checks:
 
