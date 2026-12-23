@@ -9,6 +9,8 @@ struct AmountText: View {
     let text: String
     var tone: Tone = .neutral
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
         Text(verbatim: text)
             .monospacedDigit()
@@ -16,6 +18,7 @@ struct AmountText: View {
             .lineLimit(1)
             .minimumScaleFactor(0.6)
             .contentTransition(.numericText())
+            .animation(reduceMotion ? nil : .ledger, value: text)
     }
 
     private var color: Color {

@@ -1,6 +1,6 @@
 # 0003. Hand-written Xcode project with synchronized folders
 
-Status: proposed, 23 December 2026
+Status: accepted, 23 December 2026. Proven by task 2.1: builds and tests on iOS 18.3 and 26.1.
 
 ## Context
 
@@ -18,4 +18,4 @@ Commit one `project.pbxproj` using object version 77 and file-system-synchronize
 
 ## Consequences
 
-Requires Xcode 16 or later. Files join a target by location, so no stray files may sit in target folders. The text has been syntax-checked but not built; task 2.1 proves it, with creation in Xcode as the fallback.
+Requires Xcode 16 or later. Files join a target by location, so no stray files may sit in target folders. The hand-written project opened and built without changes.

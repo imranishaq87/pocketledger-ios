@@ -9,6 +9,7 @@ struct CurrencySummaryCard: View {
     let expenses: String
 
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         VStack(alignment: .leading, spacing: Metrics.largeSpacing) {
@@ -37,6 +38,7 @@ struct CurrencySummaryCard: View {
         .foregroundStyle(.white)
         .padding(Metrics.largeSpacing)
         .background(background)
+        .animation(reduceMotion ? nil : .ledger, value: [balance, income, expenses])
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Balance \(balance). Income \(income). Expenses \(expenses)."))
     }

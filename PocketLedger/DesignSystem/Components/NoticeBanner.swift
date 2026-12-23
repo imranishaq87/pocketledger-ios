@@ -14,16 +14,19 @@ struct NoticeBanner: View {
             Text(verbatim: message)
                 .font(.subheadline.weight(.medium))
                 .frame(maxWidth: .infinity, alignment: .leading)
-            Button("Dismiss", systemImage: "xmark", action: dismiss)
-                .labelStyle(.iconOnly)
-                .font(.footnote.weight(.bold))
-                .foregroundStyle(.secondary)
-                .frame(width: Metrics.minimumTarget, height: Metrics.minimumTarget)
-                .contentShape(.rect)
+            Button(action: dismiss) {
+                Image(systemName: "xmark")
+                    .font(.footnote.weight(.bold))
+                    .frame(minWidth: Metrics.minimumTarget, minHeight: Metrics.minimumTarget)
+                    .contentShape(.rect)
+            }
+            .foregroundStyle(.secondary)
+            .accessibilityLabel("Dismiss")
         }
+        .padding(.vertical, Metrics.smallSpacing)
         .padding(.leading, Metrics.largeSpacing)
         .padding(.trailing, Metrics.tightSpacing)
-        .background(.regularMaterial, in: .capsule)
+        .background(.regularMaterial, in: .rect(cornerRadius: Metrics.cardRadius, style: .continuous))
         .shadow(color: .black.opacity(0.12), radius: 16, y: 6)
     }
 }

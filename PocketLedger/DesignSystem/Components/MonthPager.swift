@@ -10,15 +10,17 @@ struct MonthPager: View {
 
     var body: some View {
         HStack {
-            button("Previous month", symbol: "chevron.left", action: previous)
+            button("Previous month", symbol: "chevron.backward", action: previous)
             Spacer()
             Text(verbatim: title)
                 .font(.system(.headline, design: .rounded))
+                .multilineTextAlignment(.center)
+                .minimumScaleFactor(0.7)
                 .contentTransition(.numericText())
                 .animation(reduceMotion ? nil : .ledger, value: title)
                 .accessibilityAddTraits(.isHeader)
             Spacer()
-            button("Next month", symbol: "chevron.right", action: next)
+            button("Next month", symbol: "chevron.forward", action: next)
         }
         .padding(Metrics.tightSpacing)
         .background(Color.cardSurface, in: .capsule)
@@ -31,7 +33,7 @@ struct MonthPager: View {
         } label: {
             Image(systemName: symbol)
                 .font(.body.weight(.semibold))
-                .frame(width: Metrics.minimumTarget, height: Metrics.minimumTarget)
+                .frame(minWidth: Metrics.minimumTarget, minHeight: Metrics.minimumTarget)
                 .contentShape(.circle)
         }
         .buttonStyle(.borderless)

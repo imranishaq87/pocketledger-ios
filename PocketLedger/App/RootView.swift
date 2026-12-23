@@ -4,7 +4,10 @@ struct RootView: View {
     let launch: LaunchModel
 
     var body: some View {
-        Group {
+        // One stable container, so the task below runs once rather than once per state.
+        ZStack {
+            Color.canvas
+                .ignoresSafeArea()
             switch launch.state {
             case .opening:
                 ProgressView()
@@ -21,6 +24,7 @@ struct RootView: View {
                         Task { await launch.start() }
                     }
                     .buttonStyle(.borderedProminent)
+                    .tint(.heroStart)
                     .controlSize(.large)
                 }
             }

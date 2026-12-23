@@ -34,8 +34,9 @@ private func contrast(_ first: String, _ second: String, _ style: UIUserInterfac
 
     @Test func otherSymbolsExistOnThisSystem() {
         let names = [
-            CategoryStyle.fallbackSymbol, "arrow.down.left", "arrow.up.right", "chevron.left", "chevron.right",
-            "exclamationmark.triangle", "exclamationmark.triangle.fill", "checkmark.circle.fill", "xmark"
+            CategoryStyle.fallbackSymbol, "arrow.down.left", "arrow.up.right", "chevron.backward", "chevron.forward",
+            "exclamationmark.triangle", "exclamationmark.triangle.fill", "checkmark.circle.fill", "xmark",
+            "externaldrive.badge.exclamationmark"
         ]
         #expect(names.filter { UIImage(systemName: $0) == nil }.isEmpty)
     }

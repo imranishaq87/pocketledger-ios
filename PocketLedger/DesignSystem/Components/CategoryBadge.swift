@@ -3,7 +3,10 @@ import SwiftUI
 /// A decorative category icon. The category name is always shown next to it.
 struct CategoryBadge: View {
     let style: CategoryStyle
-    @ScaledMetric(relativeTo: .body) private var side: CGFloat = 40
+    @ScaledMetric(relativeTo: .body) private var scaledSide: CGFloat = 40
+
+    // Capped so that large text keeps its room next to the badge.
+    private var side: CGFloat { min(scaledSide, 60) }
 
     var body: some View {
         Image(systemName: style.symbol)

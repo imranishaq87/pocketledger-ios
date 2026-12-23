@@ -22,6 +22,7 @@ struct LoadStateView<Value, Content: View>: View {
             } actions: {
                 Button("Retry", action: retry)
                     .buttonStyle(.borderedProminent)
+                    .tint(.heroStart)
             }
         }
     }
