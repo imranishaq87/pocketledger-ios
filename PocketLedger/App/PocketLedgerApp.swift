@@ -4,7 +4,15 @@ import SwiftUI
 struct PocketLedgerApp: App {
     var body: some Scene {
         WindowGroup {
-            Text("PocketLedger")
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-design-gallery") {
+                DesignGallery()
+            } else {
+                Text(verbatim: "PocketLedger")
+            }
+            #else
+            Text(verbatim: "PocketLedger")
+            #endif
         }
     }
 }
