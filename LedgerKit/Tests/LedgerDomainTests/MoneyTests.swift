@@ -6,10 +6,29 @@ private func money(_ minorUnits: Int64, _ code: String = "USD") throws -> Money 
 }
 
 @Suite struct CurrencyTests {
+    // Written out in full: moving a code between groups would silently rescale stored money.
     @Test func theTableIsPinned() {
-        let byDigits = Dictionary(grouping: Currency.supported, by: \.fractionDigits).mapValues(\.count)
+        let expected: [Int: String] = [
+            0: """
+            BIF CLP DJF GNF ISK JPY KMF KRW PYG RWF UGX VND VUV XAF XOF XPF
+            """,
+            2: """
+            AED AFN ALL AMD AOA ARS AUD AWG AZN BAM BBD BDT BMD BND BOB BRL BSD BTN BWP BYN
+            BZD CAD CDF CHF CNY COP CRC CUP CVE CZK DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP
+            GEL GHS GIP GMD GTQ GYD HKD HNL HTG HUF IDR ILS INR IRR JMD KES KGS KHR KPW KYD
+            KZT LAK LBP LKR LRD LSL MAD MDL MGA MKD MMK MNT MOP MRU MUR MVR MWK MXN MYR MZN
+            NAD NGN NIO NOK NPR NZD PAB PEN PGK PHP PKR PLN QAR RON RSD RUB SAR SBD SCR SDG
+            SEK SGD SHP SLE SOS SRD SSP STN SVC SYP SZL THB TJS TMT TOP TRY TTD TWD TZS UAH
+            USD UYU UZS VED VES WST XCD XCG YER ZAR ZMW ZWG
+            """,
+            3: """
+            BHD IQD JOD KWD LYD OMR TND
+            """
+        ]
+        let actual = Dictionary(grouping: Currency.supported, by: \.fractionDigits)
+            .mapValues { $0.map(\.code) }
+        #expect(actual == expected.mapValues { $0.split(whereSeparator: \.isWhitespace).map(String.init) })
         #expect(Currency.supported.count == 155)
-        #expect(byDigits == [0: 16, 2: 132, 3: 7])
         #expect(Currency.supported.map(\.code) == Currency.supported.map(\.code).sorted())
     }
 

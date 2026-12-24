@@ -24,11 +24,14 @@ extension LedgerStore {
         }
     }
 
-    fileprivate func holdWrite(seconds: TimeInterval) throws(LedgerError) -> (start: Date, end: Date, onMain: Bool) {
+    /// Holds a write open until `gate` is signalled, giving up after five seconds.
+    fileprivate func holdWrite(
+        until gate: DispatchSemaphore,
+        started: @Sendable () -> Void
+    ) throws(LedgerError) -> (released: Bool, onMain: Bool) {
         try write { _ in
-            let start = Date()
-            Thread.sleep(forTimeInterval: seconds)
-            return (start, Date(), Thread.isMainThread)
+            started()
+            return (gate.wait(timeout: .now() + 5) == .success, Thread.isMainThread)
         }
     }
 }
@@ -104,20 +107,17 @@ private func withTemporaryDirectory(_ body: (URL) async throws -> Void) async th
 
     @Test @MainActor func theMainActorKeepsRunningDuringAWrite() async throws {
         let store = try await LedgerStore.open(.inMemory)
-        let write = Task { try await store.holdWrite(seconds: 0.3) }
-        let watch = Task { @MainActor in
-            var ticks: [Date] = []
-            while !Task.isCancelled {
-                ticks.append(Date())
-                try? await Task.sleep(for: .milliseconds(10))
-            }
-            return ticks
-        }
-        let held = try await write.value
-        watch.cancel()
-        let ticks = await watch.value
+        let gate = DispatchSemaphore(value: 0)
+        let (started, signal) = AsyncStream.makeStream(of: Void.self)
+        let write = Task { try await store.holdWrite(until: gate) { signal.yield() } }
 
+        // Only a free main actor can get here and release the write before it gives up.
+        var starts = started.makeAsyncIterator()
+        _ = await starts.next()
+        gate.signal()
+        let held = try await write.value
+
+        #expect(held.released)
         #expect(!held.onMain)
-        #expect(ticks.filter { $0 > held.start && $0 < held.end }.count >= 5)
     }
 }

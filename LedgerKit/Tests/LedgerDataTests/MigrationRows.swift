@@ -35,6 +35,27 @@ enum FixtureRows {
         )
     }
 
+    /// All categories in list order. The renamed built-in shows that opening never overwrites one.
+    static func categories() throws -> [LedgerDomain.Category] {
+        try [
+            builtIn("cat_expense_bills", "Bills", .expense, "receipt", "slate"),
+            builtIn("cat_expense_food", "Meals", .expense, "utensils", "red"),
+            builtIn("cat_expense_other", "Other", .expense, "circle", "gray"),
+            customCategory(),
+            builtIn("cat_expense_transport", "Transport", .expense, "car", "blue"),
+            builtIn("cat_income_other", "Other income", .income, "wallet", "teal"),
+            builtIn("cat_income_salary", "Salary", .income, "briefcase", "green")
+        ]
+    }
+
+    static func builtIn(
+        _ id: String, _ name: String, _ type: TransactionType, _ icon: String, _ color: String
+    ) throws -> LedgerDomain.Category {
+        try LedgerDomain.Category(
+            id: CategoryID(id), name: name, type: type, iconKey: icon, colorKey: color, isBuiltIn: true
+        )
+    }
+
     static func budget() throws -> Budget {
         try Budget(
             id: BudgetID("b1"),

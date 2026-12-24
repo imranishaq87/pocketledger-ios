@@ -178,6 +178,98 @@ private func open() async throws -> LedgerStore {
     }
 }
 
+@Suite struct ContractTests {
+    private func changed(_ id: String) throws -> Transaction {
+        try Transaction(
+            id: TransactionID(id),
+            amount: Money(minorUnits: 7, currency: Currency(code: "JPY")),
+            type: .income,
+            categoryID: CategoryID("cat_income_salary"),
+            details: "Changed",
+            date: LedgerDate(iso8601: "2025-01-02"),
+            createdAt: Timestamp(millisecondsSince1970: 5),
+            updatedAt: Timestamp(millisecondsSince1970: 9)
+        )
+    }
+
+    @Test func everyTransactionFieldIsUpdatedAndRefusalsChangeNothing() async throws {
+        let store = try await open()
+        try await store.insert(transaction("a"))
+        try await store.update(changed("a"))
+        #expect(try await store.transaction(id: TransactionID("a")) == changed("a"))
+
+        await #expect(throws: LedgerError.categoryNotFound) {
+            try await store.update(transaction("a", category: "missing"))
+        }
+        await #expect(throws: LedgerError.categoryTypeMismatch) {
+            try await store.update(transaction("a", category: "cat_income_salary"))
+        }
+        #expect(try await store.transaction(id: TransactionID("a")) == changed("a"))
+    }
+
+    @Test func movingABudgetOntoAnOccupiedSlotIsRefusedAndKeepsBoth() async throws {
+        let store = try await open()
+        let food = try budget("a")
+        let bills = try budget("b", category: "cat_expense_bills")
+        try await store.insert(food)
+        try await store.insert(bills)
+
+        await #expect(throws: LedgerError.duplicateBudget(food.month)) { try await store.update(budget("b")) }
+        await #expect(throws: LedgerError.budgetRequiresExpenseCategory) {
+            try await store.update(budget("b", category: "cat_income_salary"))
+        }
+        await #expect(throws: LedgerError.categoryNotFound) {
+            try await store.update(budget("b", category: "missing"))
+        }
+        await #expect(throws: LedgerError.duplicateIdentifier) {
+            try await store.insert(budget("a", category: "cat_expense_other"))
+        }
+        let kept = try await store.budgets(for: food.month)
+        #expect(kept == [food, bills])
+    }
+
+    @Test func categoryUpdatesPersistAndKeepTheBuiltInFlag() async throws {
+        let store = try await open()
+        try await store.insert(category("pets"))
+        await #expect(throws: LedgerError.duplicateIdentifier) { try await store.insert(category("pets")) }
+        await #expect(throws: LedgerError.categoryNotFound) { try await store.update(category("none")) }
+        await #expect(throws: LedgerError.categoryNotFound) { try await store.delete(id: CategoryID("none")) }
+
+        try await store.update(category("pets", type: .income, name: "Sales"))
+        #expect(try await store.category(id: CategoryID("pets")) == category("pets", type: .income, name: "Sales"))
+
+        try await store.update(category("cat_expense_food", name: "Meals"))
+        #expect(try await store.category(id: CategoryID("cat_expense_food"))?.isBuiltIn == true)
+        await #expect(throws: LedgerError.builtInCategoryDeletion) {
+            try await store.delete(id: CategoryID("cat_expense_food"))
+        }
+    }
+
+    @Test func aCorruptCategoryOrBudgetFailsTheRead() async throws {
+        let store = try await open()
+        try await store.insertRawRows()
+        await #expect(throws: LedgerError.corruptRecord(entity: "category", id: "bad")) {
+            _ = try await store.categories()
+        }
+        await #expect(throws: LedgerError.corruptRecord(entity: "budget", id: "bad")) {
+            _ = try await store.budget(id: BudgetID("bad"))
+        }
+    }
+}
+
+extension LedgerStore {
+    fileprivate func insertRawRows() throws(LedgerError) {
+        try write { context in
+            context.insert(CategoryRecord(
+                id: "bad", name: "Bad", typeCode: "TRANSFER", iconKey: "tag", colorKey: "red", isBuiltIn: false
+            ))
+            context.insert(BudgetRecord(
+                id: "bad", categoryID: "cat_expense_food", monthKey: 202_613, currencyCode: "USD", minorUnits: 1
+            ))
+        }
+    }
+}
+
 private func failure(_ work: () async throws(LedgerError) -> Void) async -> LedgerError? {
     do {
         try await work()

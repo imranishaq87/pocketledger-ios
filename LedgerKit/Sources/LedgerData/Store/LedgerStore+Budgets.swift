@@ -48,20 +48,17 @@ extension LedgerStore: BudgetRepository {
         }
     }
 
-    /// Expense categories only, and one budget per category and month whatever the currency.
     private static func checkPlacement(of budget: Budget, in context: ModelContext) throws {
         guard let category = try record(category: budget.categoryID, in: context) else {
             throw LedgerError.categoryNotFound
         }
-        guard try category.domain().type == .expense else { throw LedgerError.budgetRequiresExpenseCategory }
-
         let id = budget.id.rawValue
         let categoryID = budget.categoryID.rawValue
         let month = budget.month.key
         let others = FetchDescriptor<BudgetRecord>(
             predicate: #Predicate { $0.categoryID == categoryID && $0.monthKey == month && $0.id != id }
         )
-        guard try context.fetchCount(others) == 0 else { throw LedgerError.duplicateBudget(budget.month) }
+        try budget.checkPlacement(in: category.domain(), slotIsTaken: context.fetchCount(others) > 0)
     }
 
     private static func record(budget id: BudgetID, in context: ModelContext) throws -> BudgetRecord? {

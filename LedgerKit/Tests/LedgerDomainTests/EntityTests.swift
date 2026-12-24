@@ -100,6 +100,19 @@ import Testing
         #expect(throws: LedgerError.budgetNegative) { try budget("a", "food", -1) }
     }
 
+    @Test func placementNeedsAFreeSlotInAnExpenseCategory() throws {
+        let row = try budget("a", "food")
+        let food = try category("food")
+        let income = try category("food", type: .income)
+        let other = try category("bills")
+        try row.checkPlacement(in: food, slotIsTaken: false)
+        #expect(throws: LedgerError.duplicateBudget(row.month)) { try row.checkPlacement(in: food, slotIsTaken: true) }
+        #expect(throws: LedgerError.budgetRequiresExpenseCategory) {
+            try row.checkPlacement(in: income, slotIsTaken: false)
+        }
+        #expect(throws: LedgerError.categoryNotFound) { try row.checkPlacement(in: other, slotIsTaken: false) }
+    }
+
     @Test func budgetsAreListedByCategoryName() throws {
         let categories = try [category("t"), category("b")].reduce(into: [:]) { $0[$1.id] = $1 }
         let rows = try [budget("1", "t"), budget("2", "b")]

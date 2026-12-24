@@ -63,8 +63,7 @@ private func withFixtureCopy(_ body: (URL) async throws -> Void) async throws {
         try await withFixtureCopy { file in
             let store = try await LedgerStore.open(.file(file))
             #expect(try await store.transactions(in: nil) == FixtureRows.transactions())
-            #expect(try await store.categories().count == 7)
-            #expect(try await store.category(id: CategoryID("custom")) == FixtureRows.customCategory())
+            #expect(try await store.categories() == FixtureRows.categories())
             let budget = try FixtureRows.budget()
             #expect(try await store.budgets(for: budget.month) == [budget])
         }

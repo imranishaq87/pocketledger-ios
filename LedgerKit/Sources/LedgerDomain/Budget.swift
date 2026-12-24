@@ -15,6 +15,13 @@ public struct Budget: Hashable, Sendable {
         self.amount = amount
     }
 
+    /// Expense categories only, and one budget per category and month whatever the currency.
+    public func checkPlacement(in category: Category, slotIsTaken: Bool) throws(LedgerError) {
+        guard category.id == categoryID else { throw .categoryNotFound }
+        guard category.type == .expense else { throw .budgetRequiresExpenseCategory }
+        guard !slotIsTaken else { throw .duplicateBudget(month) }
+    }
+
     /// By category name, then identifier.
     public static func listed(_ budgets: [Budget], categories: [CategoryID: Category]) -> [Budget] {
         budgets.sorted { lhs, rhs in

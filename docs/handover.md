@@ -10,16 +10,16 @@ Last updated: 24 December 2026.
 | --- | --- |
 | 1 Audit and architecture | Done, tag `phase-1` |
 | 2 Foundation | Done, tag `phase-2` (tasks tagged `phase-2-task-2.1` to `2.5`) |
-| 3 Domain and data | Tasks 3.1 and 3.2 done (`phase-3-task-3.1`, `3.2`). **Next: 3.3** |
-| 4 Screens | Not started |
+| 3 Domain and data | Done, tag `phase-3` (tasks tagged `phase-3-task-3.1` to `3.9`) |
+| 4 Screens | Not started. **Next: task 4.1** |
 | 5 Quality and release | Not started |
 
-The app launches to five tabs with empty screens. The design gallery has been checked on an iOS 18.3 simulator in light, dark and the largest text size (`phase-2-design-review`). **The owner's verdict on the look is still to come.**
+The app launches to five tabs with empty screens. The design gallery has been checked on an iOS 18.3 simulator in light, dark and the largest text size (`phase-2-design-review`). The owner approved this design direction on 24 December 2026.
 
 ## Start here
 
-1. Ask the owner what to change in the design, if they have not said. Debug builds show the gallery with the launch argument `-design-gallery`.
-2. Task 3.3 in [implementation-plan.md](implementation-plan.md): entities, category rules and display order.
+1. Task 4.1 in [implementation-plan.md](implementation-plan.md): `UserMessage` for every `LedgerError`, amount and date formatters, `TransactionRow`, `CurrencyPicker`. Build rows on `TitleAmountLayout`.
+2. Then 4.2, the transaction editor. Show each screen on a simulator as it is built.
 
 ## Rules from the owner
 
@@ -49,15 +49,13 @@ swiftlint --strict
 
 Last results:
 
-- Phase 2 gate: package tests, the full test plan on both simulators, lint and a Release simulator build passed.
-- After the gate review fixes: app and UI tests on 18.3 and lint passed. Not re-run on 26.1.
-- After the design fixes: app and UI tests on 18.3 passed.
-- Task 3.2: 30 package tests on macOS and lint passed. Domain tasks 3.1 and 3.2 have not been run on a simulator.
+- Phase 3 gate: full test plan on iOS 18.3 and 26.1 (98 tests in the plan's three unit bundles, plus the UI test) and lint passed. A Release simulator build passed before the gate review fixes.
+- 84 package tests on macOS passed.
 
 ## Built so far
 
-- `LedgerKit/Sources/LedgerDomain`: identifiers, `LedgerDate`, `YearMonth`, `Timestamp`, `LedgerClock`, `LedgerError`, `LedgerChanges`, `Currency`, `Money`, `AmountParser`.
-- `LedgerKit/Sources/LedgerData`: schema V1, empty migration plan, `LedgerStore` (open, `read`, `write`, change events). No repositories and no category seeding yet (task 3.7).
+- `LedgerKit/Sources/LedgerDomain`: values, money, amount parsing, entities and rules, month summary, filter, budget progress, CSV, repository protocols, three services.
+- `LedgerKit/Sources/LedgerData`: schema V1, `LedgerStore` with all three repositories and built-in seeding, V1 fixture and migration tests.
 - `PocketLedger/App`: launch and recovery, composition root, tabs, `DayClock`, appearance.
 - `PocketLedger/DesignSystem`: theme, category styles, shared components, debug gallery.
 - `PocketLedger/Presentation`: `LoadState` and `UserMessage` only.
@@ -70,6 +68,9 @@ Last results:
 - `PocketLedgerTests` does not link `LedgerData`. Get an in-memory store through `AppDependencies.open(LaunchOptions(usesInMemoryStore: true))`.
 - `minimumScaleFactor` on its own shrinks text that has room; see `AmountText` for the `ViewThatFits` pattern.
 - Command-line builds do not update `Localizable.xcstrings`. Add new keys by hand.
+- `AppDependencies` still exposes only `changes` and `clock`: Phase 4 has to add the repositories and services.
+- Creating two `ModelContainer`s at once crashes Core Data. Tests that build one directly must use `LedgerStore.opening`.
+- `Tests/LedgerDataTests/Fixtures/ledger-v1.store` must not be regenerated once 0.1.0 has shipped.
 - `CoreData: error` lines in package test output come from the corrupt-file test.
 - `AppearanceModel` is owned by `PocketLedgerApp`, not `AppDependencies` as architecture 6.4 describes. Task 4.8 has to pass it to Settings.
 
@@ -85,6 +86,6 @@ Last results:
 
 Work is proceeding on the recommended defaults in the plan's open questions.
 
-- **Settle before Gate 3:** PKR, IDR and similar use two decimals (ISO 4217). This is now in the currency table and fixes what stored amounts mean.
+- PKR, IDR and similar use two decimals (ISO 4217), as recommended. Changing this after release needs a data migration.
 - Before distribution: signing team (bundle id is `com.imranishaq.pocketledger`) and licence.
 - Phase 5: app icon approval.

@@ -19,7 +19,6 @@ extension CategoryRecord {
         typeCode = category.type.rawValue
         iconKey = category.iconKey
         colorKey = category.colorKey
-        isBuiltIn = category.isBuiltIn
     }
 
     func domain() throws(LedgerError) -> LedgerDomain.Category {
