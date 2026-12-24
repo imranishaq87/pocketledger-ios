@@ -176,6 +176,9 @@
     "Income" : {
 
     },
+    "Income and expenses for this month will appear here, each currency kept separate." : {
+
+    },
     "Income and expenses you add will appear here." : {
 
     },
@@ -186,6 +189,9 @@
 
     },
     "Next month" : {
+
+    },
+    "No activity in %@" : {
 
     },
     "No expense categories yet. Create one first." : {
@@ -215,6 +221,9 @@
     "Previous month" : {
 
     },
+    "Recent" : {
+
+    },
     "Retry" : {
 
     },
@@ -225,6 +234,9 @@
 
     },
     "Settings" : {
+
+    },
+    "Spending" : {
 
     },
     "That amount is too large." : {

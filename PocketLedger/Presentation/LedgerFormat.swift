@@ -18,11 +18,13 @@ nonisolated struct LedgerFormat: Sendable {
 
     /// The amount with its ISO code and all of the currency's decimals.
     func amount(_ money: Money) -> String {
-        decimal(money).formatted(
+        let text = decimal(money).formatted(
             Decimal.FormatStyle.Currency(code: money.currency.code, locale: locale)
                 .presentation(.isoCode)
                 .precision(.fractionLength(money.currency.fractionDigits))
         )
+        // A true minus sign, which is wider than a hyphen and read correctly.
+        return text.replacingOccurrences(of: "-", with: "\u{2212}")
     }
 
     /// A transaction's amount: expenses carry a minus sign.
@@ -30,8 +32,7 @@ nonisolated struct LedgerFormat: Sendable {
         guard transaction.type == .expense, let negated = try? transaction.amount.negated() else {
             return amount(transaction.amount)
         }
-        // A true minus sign, which is wider than a hyphen and read correctly.
-        return amount(negated).replacingOccurrences(of: "-", with: "\u{2212}")
+        return amount(negated)
     }
 
     /// The amount as a form field shows it: no code or grouping, with the locale's decimal separator.

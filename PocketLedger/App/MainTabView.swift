@@ -40,6 +40,8 @@ struct MainTabView: View {
     @ViewBuilder
     private func screen(_ tab: AppTab) -> some View {
         switch tab {
+        case .home:
+            HomeScreen(dependencies: dependencies, today: dayClock.today) { editor = $0 }
         case .activity:
             ActivityScreen(dependencies: dependencies, today: dayClock.today) { editor = $0 }
         default:
@@ -47,11 +49,6 @@ struct MainTabView: View {
             Color.canvas
                 .ignoresSafeArea()
                 .navigationTitle(tab.title)
-                .toolbar {
-                    if tab == .home {
-                        Button("Add transaction", systemImage: "plus") { editor = .new }
-                    }
-                }
         }
     }
 
