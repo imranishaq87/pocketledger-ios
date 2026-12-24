@@ -2,16 +2,22 @@ import Foundation
 import LedgerDomain
 import Observation
 
+/// A day of rows. They are formatted only as they appear, so a long ledger does not stall the screen.
+nonisolated struct ActivityDay: Identifiable, Equatable {
+    let date: LedgerDate
+    let title: String
+    var rows: [LedgerDomain.Transaction]
+
+    var id: LedgerDate { date }
+}
+
 nonisolated struct ActivityContent: Equatable {
-    var sections: [DaySection]
+    var sections: [ActivityDay]
     /// The rows on screen, which is also what "Export current view" writes.
     var visible: [LedgerDomain.Transaction]
     var all: [LedgerDomain.Transaction]
     var categories: [LedgerDomain.Category]
-
-    var categoriesByID: [CategoryID: LedgerDomain.Category] {
-        Dictionary(categories.map { ($0.id, $0) }) { first, _ in first }
-    }
+    let categoriesByID: [CategoryID: LedgerDomain.Category]
 }
 
 @Observable
@@ -57,6 +63,12 @@ final class ActivityViewModel {
         }
     }
 
+    func row(_ transaction: LedgerDomain.Transaction, in content: ActivityContent) -> TransactionRowContent {
+        TransactionRowContent(
+            transaction, category: content.categoriesByID[transaction.categoryID], format: format, today: today
+        )
+    }
+
     func clearFilters() {
         filter = TransactionFilter()
     }
@@ -69,10 +81,25 @@ final class ActivityViewModel {
     // Filtering is synchronous, so a result can never belong to an older filter.
     private func rebuild() {
         guard let ledger else { return }
-        var content = ActivityContent(sections: [], visible: [], all: ledger.rows, categories: ledger.categories)
-        let categories = content.categoriesByID
+        let categories = Dictionary(ledger.categories.map { ($0.id, $0) }) { first, _ in first }
+        var content = ActivityContent(
+            sections: [], visible: [], all: ledger.rows, categories: ledger.categories, categoriesByID: categories
+        )
         content.visible = filter.apply(to: ledger.rows, categories: categories)
-        content.sections = DaySection.make(content.visible, categories: categories, format: format, today: today)
+        content.sections = days(content.visible)
         state = .loaded(content)
+    }
+
+    // Rows arrive in list order, so each day is one run.
+    private func days(_ rows: [LedgerDomain.Transaction]) -> [ActivityDay] {
+        var days: [ActivityDay] = []
+        for row in rows {
+            if days.last?.date == row.date {
+                days[days.count - 1].rows.append(row)
+            } else {
+                days.append(ActivityDay(date: row.date, title: format.dayTitle(row.date, today: today), rows: [row]))
+            }
+        }
+        return days
     }
 }

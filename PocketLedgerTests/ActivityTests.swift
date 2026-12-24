@@ -30,11 +30,14 @@ import Testing
         try await dependencies.add(200, details: "Lunch")
         try await dependencies.add(300, type: .income, category: salary)
 
-        let sections = try content(await activity(dependencies)).sections
+        let model = await activity(dependencies)
+        let loaded = try content(model)
+        let sections = loaded.sections
 
         #expect(sections.map(\.title) == ["Today", "Yesterday"])
         // The fixed clock gives both rows one creation time, so their order within the day is by random id.
-        let first = try #require(sections.first).rows.sorted { $0.title < $1.title }
+        let first = try #require(sections.first).rows.map { model.row($0, in: loaded) }
+            .sorted { $0.title < $1.title }
         #expect(first.map(\.title) == ["Lunch", "Salary"])
         #expect(first.map(\.subtitle) == ["Food · Dec 24", "Dec 24"])
         #expect(first.first?.amount.hasPrefix("\u{2212}") == true)
