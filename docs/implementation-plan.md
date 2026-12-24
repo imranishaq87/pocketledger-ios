@@ -1,6 +1,6 @@
 # Implementation plan, phases 2 to 5
 
-Current state and next step: [handover.md](handover.md). Specification: [android-audit.md](android-audit.md). Design: [architecture.md](architecture.md). Each task ends with its check passing and no new warnings. Run only the listed check during a task; the full suite runs at the gates.
+Specification: [android-audit.md](android-audit.md). Design: [architecture.md](architecture.md). Each task ends with its check passing and no new warnings. Run only the listed check during a task; the full suite runs at the gates.
 
 Short names for checks:
 
@@ -168,7 +168,7 @@ Work can start on the recommended defaults. Q1 is needed before distribution; Q2
 | Q2 | Should PKR, IDR and similar currencies accept two decimals, as ISO 4217 says, although Android devices probably allow none? | Yes. This fixes the meaning of stored amounts, so changing it after release needs a data migration. |
 | Q3 | Should CSV export neutralise text that a spreadsheet could run as a formula? | No, keep files identical to Android |
 | Q4 | Keep `USD` as the default currency, or use the device region's currency? | Keep `USD` for parity |
-| Q5 | Which licence for the public repository? Android has none. | Add none until decided; all rights are then reserved |
+| Q5 | Which licence for the public repository? Android has none. | MIT, chosen by the owner after release 0.1.0 |
 | Q6 | App icon: supply artwork, or approve a simple original one in phase 5? | Simple original icon, submitted for approval |
 
 ## Deviations recorded at sign-off

@@ -81,4 +81,4 @@ The app is written in Swift 6 with SwiftUI, Observation and SwiftData.
 
 ## Licence
 
-No licence has been chosen yet. All rights are reserved.
+[MIT](LICENSE) © 2026 Muhammad Imran Ishaq.
