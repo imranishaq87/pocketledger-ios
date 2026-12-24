@@ -3,12 +3,19 @@ import SwiftUI
 struct SettingsScreen: View {
     let appearance: AppearanceModel
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     var body: some View {
         Form {
             Section {
                 Picker("Appearance", selection: Binding(get: { appearance.mode }, set: { appearance.set($0) })) {
                     ForEach(AppearanceMode.allCases, id: \.self) { mode in
-                        Label(mode.title, systemImage: mode.symbol).tag(mode)
+                        // Icons give way to the words at accessibility sizes.
+                        if typeSize.isAccessibilitySize {
+                            Text(mode.title).tag(mode)
+                        } else {
+                            Label(mode.title, systemImage: mode.symbol).tag(mode)
+                        }
                     }
                 }
                 .pickerStyle(.inline)

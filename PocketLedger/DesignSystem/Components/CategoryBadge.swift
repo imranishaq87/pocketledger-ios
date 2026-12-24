@@ -5,8 +5,10 @@ struct CategoryBadge: View {
     let style: CategoryStyle
     @ScaledMetric(relativeTo: .body) private var scaledSide: CGFloat = 40
 
-    // Capped so that large text keeps its room next to the badge.
-    private var side: CGFloat { min(scaledSide, 60) }
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    // At accessibility sizes the badge shrinks, so that the words beside it get the width.
+    private var side: CGFloat { typeSize.isAccessibilitySize ? 34 : min(scaledSide, 60) }
 
     var body: some View {
         Image(systemName: style.symbol)

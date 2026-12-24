@@ -71,7 +71,7 @@ struct TransactionEditorView: View {
                 NavigationLink {
                     CurrencyPicker(code: $model.currencyCode)
                 } label: {
-                    LabeledContent("Currency", value: model.currencyCode)
+                    CurrencyRow(code: model.currencyCode)
                 }
             }
 

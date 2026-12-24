@@ -73,7 +73,7 @@ struct BudgetFormView: View {
                 NavigationLink {
                     CurrencyPicker(code: $model.currencyCode)
                 } label: {
-                    LabeledContent("Currency", value: model.currencyCode)
+                    CurrencyRow(code: model.currencyCode)
                 }
             } header: {
                 if let month = model.month {
