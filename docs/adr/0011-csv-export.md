@@ -1,6 +1,6 @@
 # 0011. Reference CSV format with the native exporter
 
-Status: proposed, 23 December 2026
+Status: accepted, 24 December 2026
 
 ## Context
 

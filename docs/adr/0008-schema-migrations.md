@@ -1,6 +1,6 @@
 # 0008. Versioned schema with real store fixtures
 
-Status: proposed, 23 December 2026
+Status: accepted, 24 December 2026
 
 ## Context
 

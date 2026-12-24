@@ -1,6 +1,6 @@
 # 0007. Integrity enforced by the store, not by SwiftData constraints
 
-Status: proposed, 23 December 2026
+Status: accepted, 24 December 2026
 
 ## Context
 

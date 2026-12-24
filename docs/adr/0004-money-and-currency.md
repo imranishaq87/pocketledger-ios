@@ -1,6 +1,6 @@
 # 0004. Integer money with an embedded ISO 4217 table
 
-Status: proposed, 23 December 2026
+Status: accepted, 24 December 2026
 
 ## Context
 

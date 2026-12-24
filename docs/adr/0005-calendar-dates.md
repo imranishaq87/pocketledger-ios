@@ -1,6 +1,6 @@
 # 0005. Calendar dates as value types with integer keys
 
-Status: proposed, 23 December 2026
+Status: accepted, 24 December 2026
 
 ## Context
 

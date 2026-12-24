@@ -1,6 +1,6 @@
 # 0006. SwiftData behind an actor with its own executor
 
-Status: proposed, 23 December 2026
+Status: accepted, 24 December 2026
 
 ## Context
 

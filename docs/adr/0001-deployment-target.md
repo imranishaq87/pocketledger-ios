@@ -1,6 +1,6 @@
 # 0001. Deployment target: iOS 18.0, iPhone only
 
-Status: proposed, 23 December 2026
+Status: accepted, 24 December 2026
 
 ## Context
 

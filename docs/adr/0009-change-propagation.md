@@ -1,6 +1,6 @@
 # 0009. Change events instead of `@Query` or Combine
 
-Status: proposed, 23 December 2026
+Status: accepted, 24 December 2026
 
 ## Context
 
