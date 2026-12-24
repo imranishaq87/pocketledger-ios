@@ -13,7 +13,7 @@ public actor LedgerStore: LedgerChanges {
     nonisolated let broadcaster = ChangeBroadcaster()
     private static let logger = Logger(subsystem: "com.imranishaq.pocketledger", category: "store")
     // Core Data crashes if two containers with these indexes are created at the same moment.
-    private static let opening = Mutex(())
+    static let opening = Mutex(())
 
     public nonisolated var unownedExecutor: UnownedSerialExecutor {
         queue.asUnownedSerialExecutor()

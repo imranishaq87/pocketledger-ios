@@ -18,7 +18,12 @@ let package = Package(
         .target(name: "LedgerDomain", swiftSettings: strictSettings),
         .target(name: "LedgerData", dependencies: ["LedgerDomain"], swiftSettings: strictSettings),
         .testTarget(name: "LedgerDomainTests", dependencies: ["LedgerDomain"], swiftSettings: strictSettings),
-        .testTarget(name: "LedgerDataTests", dependencies: ["LedgerData"], swiftSettings: strictSettings)
+        .testTarget(
+            name: "LedgerDataTests",
+            dependencies: ["LedgerData"],
+            resources: [.copy("Fixtures")],
+            swiftSettings: strictSettings
+        )
     ],
     swiftLanguageModes: [.v6]
 )
