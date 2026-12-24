@@ -31,7 +31,7 @@ struct CategoriesScreen: View {
         }
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
-        .animation(.ledger, value: categories)
+        .ledgerAnimation(value: categories)
     }
 
     private func section(_ title: LocalizedStringKey, _ categories: [LedgerDomain.Category]) -> some View {

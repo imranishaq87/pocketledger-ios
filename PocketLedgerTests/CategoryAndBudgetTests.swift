@@ -59,8 +59,12 @@ import Testing
         return model
     }
 
+    // Fails when nothing is loaded, so "no rows" cannot be mistaken for a failure.
     private func rows(_ model: BudgetsViewModel) -> [BudgetRowContent] {
-        guard case .loaded(let content) = model.state else { return [] }
+        guard case .loaded(let content) = model.state else {
+            Issue.record("not loaded")
+            return []
+        }
         return content.rows
     }
 

@@ -15,7 +15,7 @@ struct CategoryGrid: View {
             }
         }
         .padding(.vertical, Metrics.tightSpacing)
-        .animation(.ledger, value: selection)
+        .ledgerAnimation(value: selection)
         .sensoryFeedback(.selection, trigger: selection)
     }
 

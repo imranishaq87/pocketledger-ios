@@ -59,16 +59,22 @@ struct ActivityFilterView: View {
 
     // Each date limits the other, so a reversed range cannot be chosen.
     private var fromRange: ClosedRange<Date> {
-        earliest...max(earliest, model.filter.through.map(date) ?? .distantFuture)
+        earliest...max(earliest, model.filter.through.map(date) ?? latest)
     }
 
     private var throughRange: ClosedRange<Date> {
-        max(earliest, model.filter.from.map(date) ?? earliest)...Date.distantFuture
+        let lower = max(earliest, model.filter.from.map(date) ?? earliest)
+        return lower...max(lower, latest)
     }
 
     private var earliest: Date {
         let components = DateComponents(year: LedgerFormat.earliestPickerYear, month: 1, day: 1)
         return model.format.calendar.date(from: components) ?? .distantPast
+    }
+
+    private var latest: Date {
+        let components = DateComponents(year: LedgerDate.supportedYears.upperBound, month: 12, day: 31)
+        return model.format.calendar.date(from: components) ?? .distantFuture
     }
 
     private func date(_ value: LedgerDate) -> Date {
@@ -97,6 +103,8 @@ struct ActivityFilterView: View {
                 .environment(\.timeZone, model.format.timeZone)
                 Button(clear, systemImage: "xmark.circle.fill") { value.wrappedValue = nil }
                     .labelStyle(.iconOnly)
+                    .frame(minWidth: Metrics.minimumTarget, minHeight: Metrics.minimumTarget)
+                    .contentShape(.rect)
                     .buttonStyle(.borderless)
                     .foregroundStyle(.secondary)
             }

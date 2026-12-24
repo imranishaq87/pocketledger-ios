@@ -18,6 +18,7 @@ final class BudgetFormViewModel {
     enum Phase: Equatable {
         case loading
         case editing
+        case missing(UserMessage)
         case failed(UserMessage)
     }
 
@@ -59,7 +60,7 @@ final class BudgetFormViewModel {
                 categoryID = categories.first?.id
             case .edit(let id):
                 guard let budget = try await dependencies.budgets.budget(id: id) else {
-                    phase = .failed(UserMessage(.budgetNotFound))
+                    phase = .missing(UserMessage(.budgetNotFound))
                     return
                 }
                 month = budget.month

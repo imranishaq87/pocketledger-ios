@@ -60,7 +60,7 @@ struct TransactionEditorView: View {
     }
 
     private var form: some View {
-        Form {
+        RevealingForm(errorMessage: model.errorMessage) {
             Section {
                 Picker("Type", selection: Binding(get: { model.type }, set: { model.select(type: $0) })) {
                     Text("Expense").tag(TransactionType.expense)
@@ -91,14 +91,6 @@ struct TransactionEditorView: View {
                 datePicker
             }
 
-            if let error = model.errorMessage {
-                Section {
-                    Label(error, systemImage: "exclamationmark.circle.fill")
-                        .foregroundStyle(Color.ledgerExpense)
-                        .accessibilityIdentifier("editor.error")
-                }
-            }
-
             if model.isEditing {
                 Section {
                     Button("Delete transaction", role: .destructive) { confirmsDelete = true }
@@ -120,8 +112,6 @@ struct TransactionEditorView: View {
             }
         }
         .scrollDismissesKeyboard(.interactively)
-        .animation(.ledger, value: model.errorMessage)
-        .sensoryFeedback(.error, trigger: model.errorMessage) { _, new in new != nil }
     }
 
     private var amountField: some View {

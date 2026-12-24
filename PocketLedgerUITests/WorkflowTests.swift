@@ -37,7 +37,10 @@ final class WorkflowTests: XCTestCase {
             search.typeText(currency)
             tap(app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", currency)).firstMatch)
         }
+        // The keyboard's Done bar covers part of the form, as it does for a person.
+        tap(app.buttons["Done"].firstMatch)
         tap(app.buttons["Food"])
+        XCTAssertTrue(app.buttons["Food"].isSelected, "Food was tapped but is not selected")
         let description = app.textFields["Description (optional)"].firstMatch
         let fallback = app.textViews.firstMatch
         let target = description.exists ? description : fallback
@@ -123,7 +126,10 @@ final class WorkflowTests: XCTestCase {
         app.swipeUp()
         tap(app.buttons["Delete category"])
         tap(app.buttons["Delete"])
-        XCTAssertTrue(app.descendants(matching: .any)["form.error"].waitForExistence(timeout: 10))
+        let error = app.descendants(matching: .any)["form.error"].firstMatch
+        XCTAssertTrue(error.waitForExistence(timeout: 10))
+        // The form is scrolled to its end; the error must be on screen all the same.
+        XCTAssertTrue(app.windows.firstMatch.frame.contains(error.frame), "error at \(error.frame)")
         tap(app.navigationBars.buttons["Cancel"])
 
         tap(app.tabBars.buttons["Budgets"])
@@ -184,14 +190,11 @@ final class WorkflowTests: XCTestCase {
         tap(app.tabBars.buttons["Activity"])
         tap(app.navigationBars.buttons["Export"])
         tap(app.buttons["Export all"])
-        // The system picker opens inside a folder; Cancel is on its top level.
-        let back = app.buttons["Browse"].firstMatch
-        XCTAssertTrue(back.waitForExistence(timeout: 30))
-        let cancel = app.buttons["Cancel"].firstMatch
-        if !cancel.exists {
-            back.tap()
-        }
-        tap(cancel)
+        // Swiping the sheet away cancels on every iOS version; the picker's buttons differ between them.
+        let picker = app.navigationBars["FullDocumentManagerViewControllerNavigationBar"]
+        XCTAssertTrue(picker.waitForExistence(timeout: 30))
+        picker.swipeDown(velocity: .fast)
+        XCTAssertTrue(picker.waitForNonExistence(timeout: 10))
         XCTAssertTrue(app.navigationBars["Activity"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Exported'")).firstMatch.exists)
     }

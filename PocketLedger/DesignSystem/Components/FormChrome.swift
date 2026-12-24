@@ -66,16 +66,33 @@ struct DeleteSection: View {
     }
 }
 
-/// An error shown inside the form that caused it.
-struct FormError: View {
-    let message: String?
+/// A form whose error is pinned under the navigation bar, visible wherever the form is scrolled, and announced.
+struct RevealingForm<Content: View>: View {
+    let errorMessage: String?
+    @ViewBuilder let content: Content
 
     var body: some View {
-        if let message {
-            Section {
-                Label(message, systemImage: "exclamationmark.circle.fill")
+        Form {
+            content
+        }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            if let errorMessage {
+                Label(errorMessage, systemImage: "exclamationmark.circle.fill")
+                    .font(.subheadline.weight(.medium))
                     .foregroundStyle(Color.ledgerExpense)
+                    .ledgerCard(padding: Metrics.spacing)
+                    .padding(.horizontal, Metrics.largeSpacing)
+                    .padding(.vertical, Metrics.smallSpacing)
+                    .background(Color.canvas)
                     .accessibilityIdentifier("form.error")
+                    .transition(.opacity)
+            }
+        }
+        .ledgerAnimation(value: errorMessage)
+        .sensoryFeedback(.error, trigger: errorMessage) { _, new in new != nil }
+        .onChange(of: errorMessage) { _, message in
+            if let message {
+                AccessibilityNotification.Announcement(message).post()
             }
         }
     }

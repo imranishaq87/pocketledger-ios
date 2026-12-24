@@ -40,17 +40,25 @@ struct BudgetFormView: View {
             ProgressView()
         case .editing:
             form
+        case .missing(let message):
+            ContentUnavailableView {
+                Label(message.title, systemImage: "questionmark.circle")
+            } description: {
+                Text(verbatim: message.detail)
+            }
         case .failed(let message):
             ContentUnavailableView {
                 Label(message.title, systemImage: "exclamationmark.triangle")
             } description: {
                 Text(verbatim: message.detail)
+            } actions: {
+                Button("Retry") { Task { await model.load() } }
             }
         }
     }
 
     private var form: some View {
-        Form {
+        RevealingForm(errorMessage: model.errorMessage) {
             Section {
                 TextField(text: $model.amountText, prompt: Text(verbatim: "0")) {
                     Text("Amount")
@@ -82,8 +90,6 @@ struct BudgetFormView: View {
                 }
             }
 
-            FormError(message: model.errorMessage)
-
             if model.isEditing {
                 DeleteSection(
                     title: "Delete budget",
@@ -94,6 +100,5 @@ struct BudgetFormView: View {
             }
         }
         .scrollDismissesKeyboard(.interactively)
-        .animation(.ledger, value: model.errorMessage)
     }
 }

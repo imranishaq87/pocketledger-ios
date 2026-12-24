@@ -42,7 +42,7 @@ struct ActivityScreen: View {
                 onCancellation: export.cancel
             )
             .safeAreaInset(edge: .bottom) { banner }
-            .animation(.ledger, value: export.notice)
+            .ledgerAnimation(value: export.notice)
             .onChange(of: export.notice) { _, notice in
                 if let notice {
                     AccessibilityNotification.Announcement(notice.message).post()
@@ -78,7 +78,7 @@ struct ActivityScreen: View {
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
         .scrollDismissesKeyboard(.immediately)
-        .animation(.ledger, value: content.sections)
+        .ledgerAnimation(value: content.sections)
         .overlay {
             if content.all.isEmpty {
                 empty
@@ -125,6 +125,7 @@ struct ActivityScreen: View {
                 showsFilters = true
             }
             .accessibilityValue(hasSheetFilters ? Text("On") : Text("Off"))
+            .disabled(!isLoaded)
             if case .loaded(let content) = model.state {
                 Menu("Export", systemImage: "square.and.arrow.up") {
                     Button("Export all") {
@@ -137,6 +138,10 @@ struct ActivityScreen: View {
             }
             Button("Add transaction", systemImage: "plus") { edit(.new) }
         }
+    }
+
+    private var isLoaded: Bool {
+        if case .loaded = model.state { true } else { false }
     }
 
     private var hasSheetFilters: Bool {

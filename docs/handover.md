@@ -11,15 +11,15 @@ Last updated: 24 December 2026.
 | 1 Audit and architecture | Done, tag `phase-1` |
 | 2 Foundation | Done, tag `phase-2` (tasks tagged `phase-2-task-2.1` to `2.5`) |
 | 3 Domain and data | Done, tag `phase-3` (tasks tagged `phase-3-task-3.1` to `3.9`) |
-| 4 Screens | Not started. **Next: task 4.1** |
+| 4 Screens | Done, tag `phase-4` (tasks tagged `phase-4-task-4.1` to `4.10`). **Next: Phase 5** |
 | 5 Quality and release | Not started |
 
 The app launches to five tabs with empty screens. The design gallery has been checked on an iOS 18.3 simulator in light, dark and the largest text size (`phase-2-design-review`). The owner approved this design direction on 24 December 2026.
 
 ## Start here
 
-1. Task 4.1 in [implementation-plan.md](implementation-plan.md): `UserMessage` for every `LedgerError`, amount and date formatters, `TransactionRow`, `CurrencyPicker`. Build rows on `TitleAmountLayout`.
-2. Then 4.2, the transaction editor. Show each screen on a simulator as it is built.
+1. Phase 5 in [implementation-plan.md](implementation-plan.md).
+2. Still needed from the owner: signing team, licence, app icon.
 
 ## Rules from the owner
 
@@ -49,8 +49,8 @@ swiftlint --strict
 
 Last results:
 
-- Phase 3 gate: full test plan on iOS 18.3 and 26.1 (98 tests in the plan's three unit bundles, plus the UI test) and lint passed. A Release simulator build passed before the gate review fixes.
-- 84 package tests on macOS passed.
+- Phase 4 gate: the whole test plan (package, app and 7 UI tests) passed on iOS 18.3 and 26.1; lint clean; Release simulator build passed.
+- Not done: a hand walkthrough of the parity table on an iOS 26 simulator, and a manual CSV save to Files there (both done on 18.3).
 
 ## Built so far
 
@@ -68,9 +68,10 @@ Last results:
 - `PocketLedgerTests` does not link `LedgerData`. Get an in-memory store through `AppDependencies.open(LaunchOptions(usesInMemoryStore: true))`.
 - `minimumScaleFactor` on its own shrinks text that has room; see `AmountText` for the `ViewThatFits` pattern.
 - Command-line builds do not update `Localizable.xcstrings`. Add new keys by hand.
-- `AppDependencies` still exposes only `changes` and `clock`: Phase 4 has to add the repositories and services.
 - Creating two `ModelContainer`s at once crashes Core Data. Tests that build one directly must use `LedgerStore.opening`.
 - `Tests/LedgerDataTests/Fixtures/ledger-v1.store` must not be regenerated once 0.1.0 has shipped.
+- On iOS 26 the keyboard's Done bar takes touches across the full width; UI tests must dismiss the keyboard before tapping below it.
+- UI tests pass `-ApplePersistenceIgnoreState YES` so restored state from an earlier run cannot leak in.
 - `CoreData: error` lines in package test output come from the corrupt-file test.
 - `AppearanceModel` is owned by `PocketLedgerApp`, not `AppDependencies` as architecture 6.4 describes. Task 4.8 has to pass it to Settings.
 

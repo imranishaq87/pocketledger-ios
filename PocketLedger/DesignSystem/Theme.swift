@@ -26,7 +26,21 @@ extension Color {
     static let canvas = Color(.systemGroupedBackground)
 }
 
+private struct LedgerAnimation<Value: Equatable>: ViewModifier {
+    let value: Value
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func body(content: Content) -> some View {
+        content.animation(reduceMotion ? nil : .ledger, value: value)
+    }
+}
+
 extension View {
+    /// The shared spring, left out when the user asks for reduced motion.
+    func ledgerAnimation(value: some Equatable) -> some View {
+        modifier(LedgerAnimation(value: value))
+    }
+
     /// The standard raised surface for grouped content.
     func ledgerCard(padding: CGFloat = Metrics.largeSpacing) -> some View {
         self

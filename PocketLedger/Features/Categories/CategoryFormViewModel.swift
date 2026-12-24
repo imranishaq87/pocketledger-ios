@@ -18,6 +18,7 @@ final class CategoryFormViewModel {
     enum Phase: Equatable {
         case loading
         case editing
+        case missing(UserMessage)
         case failed(UserMessage)
     }
 
@@ -49,7 +50,7 @@ final class CategoryFormViewModel {
         do {
             if case .edit(let id) = route {
                 guard let category = try await dependencies.categories.category(id: id) else {
-                    phase = .failed(UserMessage(.categoryNotFound))
+                    phase = .missing(UserMessage(.categoryNotFound))
                     return
                 }
                 name = category.name

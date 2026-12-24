@@ -35,11 +35,19 @@ struct CategoryFormView: View {
             ProgressView()
         case .editing:
             form
+        case .missing(let message):
+            ContentUnavailableView {
+                Label(message.title, systemImage: "questionmark.circle")
+            } description: {
+                Text(verbatim: message.detail)
+            }
         case .failed(let message):
             ContentUnavailableView {
                 Label(message.title, systemImage: "exclamationmark.triangle")
             } description: {
                 Text(verbatim: message.detail)
+            } actions: {
+                Button("Retry") { Task { await model.load() } }
             }
         }
     }
@@ -49,7 +57,7 @@ struct CategoryFormView: View {
     }
 
     private var form: some View {
-        Form {
+        RevealingForm(errorMessage: model.errorMessage) {
             Section {
                 HStack(spacing: Metrics.spacing) {
                     CategoryBadge(style: style)
@@ -90,8 +98,6 @@ struct CategoryFormView: View {
                 }
             }
 
-            FormError(message: model.errorMessage)
-
             if model.isEditing && !model.isBuiltIn {
                 DeleteSection(
                     title: "Delete category",
@@ -101,7 +107,6 @@ struct CategoryFormView: View {
                 )
             }
         }
-        .animation(.ledger, value: model.errorMessage)
         .sensoryFeedback(.selection, trigger: [model.iconKey, model.colorKey])
     }
 
@@ -130,7 +135,7 @@ struct CategoryFormView: View {
             }
         }
         .padding(.vertical, Metrics.tightSpacing)
-        .animation(.ledger, value: selection)
+        .ledgerAnimation(value: selection)
     }
 }
 
