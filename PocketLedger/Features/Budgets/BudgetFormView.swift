@@ -61,6 +61,7 @@ struct BudgetFormView: View {
                 .monospacedDigit()
                 .multilineTextAlignment(.center)
                 .padding(.vertical, Metrics.smallSpacing)
+                .accessibilityIdentifier("form.amount")
                 NavigationLink {
                     CurrencyPicker(code: $model.currencyCode)
                 } label: {
