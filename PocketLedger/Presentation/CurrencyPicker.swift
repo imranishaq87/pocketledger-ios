@@ -18,7 +18,7 @@ struct CurrencyPicker: View {
                     Text(verbatim: currency.code)
                         .font(.body.weight(.semibold).monospaced())
                     Text(verbatim: name(of: currency))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.secondaryText)
                     Spacer()
                     if currency.code == code {
                         Image(systemName: "checkmark")

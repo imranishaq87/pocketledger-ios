@@ -78,7 +78,7 @@ struct TransactionEditorView: View {
             Section("Category") {
                 if model.choices.isEmpty {
                     Text(verbatim: model.missingCategoryMessage)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.secondaryText)
                 } else {
                     CategoryGrid(categories: model.choices, selection: $model.categoryID)
                 }

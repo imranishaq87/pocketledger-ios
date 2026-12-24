@@ -18,7 +18,7 @@ struct TransactionRow: View {
                         .lineLimit(2)
                     Text(verbatim: subtitle)
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.secondaryText)
                 }
             } amount: {
                 AmountText(text: amount, tone: isIncome ? .income : .neutral)

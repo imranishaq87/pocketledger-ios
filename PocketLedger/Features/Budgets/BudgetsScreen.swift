@@ -66,7 +66,7 @@ struct BudgetsScreen: View {
             }
             Text("Spending counts expense transactions in the budget currency only.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.secondaryText)
                 .multilineTextAlignment(.center)
         }
     }
@@ -86,14 +86,14 @@ private struct BudgetCard: View {
                     Text(verbatim: row.spentOfAmount)
                         .font(.subheadline)
                         .monospacedDigit()
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.secondaryText)
                 }
             }
             ProgressBar(fraction: row.fraction, color: row.isOver ? .ledgerExpense : style.color)
             TitleAmountLayout {
                 Label(row.status, systemImage: row.isOver ? "exclamationmark.triangle.fill" : "gauge.medium")
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(row.isOver ? Color.ledgerExpense : .secondary)
+                    .foregroundStyle(row.isOver ? Color.ledgerExpense : .secondaryText)
             } amount: {
                 AmountText(text: row.remaining, tone: row.isOver ? .expense : .neutral)
                     .font(.system(.subheadline, design: .rounded, weight: .semibold))

@@ -17,7 +17,6 @@ struct CurrencySummaryCard: View {
                 HStack {
                     Text("Balance")
                         .font(.subheadline.weight(.medium))
-                        .opacity(0.85)
                     Spacer()
                     Text(verbatim: currencyCode)
                         .font(.caption.weight(.bold))
@@ -57,7 +56,6 @@ struct CurrencySummaryCard: View {
         VStack(alignment: .leading, spacing: Metrics.tightSpacing) {
             Label(title, systemImage: symbol)
                 .font(.caption.weight(.semibold))
-                .opacity(0.85)
             Text(verbatim: value)
                 .font(.system(.callout, design: .rounded, weight: .semibold))
                 .monospacedDigit()
@@ -67,7 +65,7 @@ struct CurrencySummaryCard: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Metrics.spacing)
-        .background(.white.opacity(0.12), in: .rect(cornerRadius: Metrics.controlRadius, style: .continuous))
+        .background(.black.opacity(0.14), in: .rect(cornerRadius: Metrics.controlRadius, style: .continuous))
     }
 
     private var background: some View {

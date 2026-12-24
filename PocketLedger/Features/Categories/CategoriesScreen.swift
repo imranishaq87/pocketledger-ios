@@ -55,7 +55,7 @@ struct CategoriesScreen: View {
                     .font(.body.weight(.medium))
                 Text(subtitle(category))
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.secondaryText)
             }
             Spacer()
             Image(systemName: "chevron.forward")

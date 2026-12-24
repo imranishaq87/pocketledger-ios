@@ -19,6 +19,8 @@ extension Animation {
 extension Color {
     static let ledgerIncome = Color("Income")
     static let ledgerExpense = Color("Expense")
+    /// Supporting text. The system's secondary grey falls just short of the contrast audit on small text.
+    static let secondaryText = Color("SecondaryText")
     static let heroStart = Color("HeroStart")
     static let heroEnd = Color("HeroEnd")
     static let heroNegative = Color("HeroNegative")

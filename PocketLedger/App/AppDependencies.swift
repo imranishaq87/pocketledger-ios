@@ -20,6 +20,14 @@ struct AppDependencies {
         if let fixedNow = options.fixedNow {
             clock.now = { fixedNow }
         }
-        return AppDependencies(transactions: store, categories: store, budgets: store, changes: store, clock: clock)
+        let dependencies = AppDependencies(
+            transactions: store, categories: store, budgets: store, changes: store, clock: clock
+        )
+        #if DEBUG
+        if options.loadsSampleData {
+            try await SampleData.load(into: dependencies)
+        }
+        #endif
+        return dependencies
     }
 }

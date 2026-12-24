@@ -75,7 +75,7 @@ struct HomeScreen: View {
                 ForEach(content.recent) { day in
                     Text(verbatim: day.title)
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.secondaryText)
                         .accessibilityAddTraits(.isHeader)
                     ForEach(day.rows) { row in
                         Button {

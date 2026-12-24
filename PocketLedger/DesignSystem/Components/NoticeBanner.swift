@@ -20,7 +20,7 @@ struct NoticeBanner: View {
                     .frame(minWidth: Metrics.minimumTarget, minHeight: Metrics.minimumTarget)
                     .contentShape(.rect)
             }
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.secondaryText)
             .accessibilityLabel("Dismiss")
         }
         .padding(.vertical, Metrics.smallSpacing)

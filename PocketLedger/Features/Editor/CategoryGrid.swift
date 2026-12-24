@@ -34,7 +34,7 @@ struct CategoryGrid: View {
                     }
                 Text(verbatim: category.name)
                     .font(.caption.weight(isSelected ? .semibold : .regular))
-                    .foregroundStyle(isSelected ? .primary : .secondary)
+                    .foregroundStyle(.primary)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
             }

@@ -84,7 +84,7 @@ struct BudgetFormView: View {
             Section("Category") {
                 if model.categories.isEmpty {
                     Text("No expense categories yet. Create one first.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.secondaryText)
                 } else {
                     CategoryGrid(categories: model.categories, selection: $model.categoryID)
                 }

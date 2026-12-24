@@ -17,6 +17,7 @@ struct SettingsScreen: View {
                 Text("Appearance")
             } footer: {
                 Text("Choose how PocketLedger looks on this device.")
+                    .foregroundStyle(Color.secondaryText)
             }
 
             Section("About") {
