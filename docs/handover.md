@@ -2,7 +2,7 @@
 
 Read this first. Open the other documents only for the task in hand.
 
-Last updated: 23 December 2026.
+Last updated: 24 December 2026.
 
 ## Where the project stands
 
@@ -10,16 +10,16 @@ Last updated: 23 December 2026.
 | --- | --- |
 | 1 Audit and architecture | Done, tag `phase-1` |
 | 2 Foundation | Done, tag `phase-2` (tasks tagged `phase-2-task-2.1` to `2.5`) |
-| 3 Domain and data | Task 3.1 done (`phase-3-task-3.1`). **Next: 3.2** |
+| 3 Domain and data | Tasks 3.1 and 3.2 done (`phase-3-task-3.1`, `3.2`). **Next: 3.3** |
 | 4 Screens | Not started |
 | 5 Quality and release | Not started |
 
-The app launches to five tabs with empty screens. The design system exists but **has not been looked at on screen**.
+The app launches to five tabs with empty screens. The design gallery has been checked on an iOS 18.3 simulator in light, dark and the largest text size (`phase-2-design-review`). **The owner's verdict on the look is still to come.**
 
 ## Start here
 
-1. Show the design gallery on a simulator and get the owner's view before building screens: run a Debug build with the launch argument `-design-gallery`. Check light, dark and the largest text size.
-2. Task 3.2 in [implementation-plan.md](implementation-plan.md): `AmountParser` and `Money.plainText`, audit IDs MON-04 to MON-09.
+1. Ask the owner what to change in the design, if they have not said. Debug builds show the gallery with the launch argument `-design-gallery`.
+2. Task 3.3 in [implementation-plan.md](implementation-plan.md): entities, category rules and display order.
 
 ## Rules from the owner
 
@@ -51,11 +51,12 @@ Last results:
 
 - Phase 2 gate: package tests, the full test plan on both simulators, lint and a Release simulator build passed.
 - After the gate review fixes: app and UI tests on 18.3 and lint passed. Not re-run on 26.1.
-- Task 3.1: 25 package tests on macOS and lint passed. Not run on a simulator.
+- After the design fixes: app and UI tests on 18.3 passed.
+- Task 3.2: 30 package tests on macOS and lint passed. Domain tasks 3.1 and 3.2 have not been run on a simulator.
 
 ## Built so far
 
-- `LedgerKit/Sources/LedgerDomain`: identifiers, `LedgerDate`, `YearMonth`, `Timestamp`, `LedgerClock`, `LedgerError`, `LedgerChanges`, `Currency`, `Money`.
+- `LedgerKit/Sources/LedgerDomain`: identifiers, `LedgerDate`, `YearMonth`, `Timestamp`, `LedgerClock`, `LedgerError`, `LedgerChanges`, `Currency`, `Money`, `AmountParser`.
 - `LedgerKit/Sources/LedgerData`: schema V1, empty migration plan, `LedgerStore` (open, `read`, `write`, change events). No repositories and no category seeding yet (task 3.7).
 - `PocketLedger/App`: launch and recovery, composition root, tabs, `DayClock`, appearance.
 - `PocketLedger/DesignSystem`: theme, category styles, shared components, debug gallery.
@@ -67,13 +68,14 @@ Last results:
 - The app target defaults to `MainActor`. Value types used off the main actor, or in test arguments, need `nonisolated`.
 - In `LedgerStore`, capturing the `body` closure inside another closure fails concurrency checking. Keep `do`/`catch` directly in `read` and `write`.
 - `PocketLedgerTests` does not link `LedgerData`. Get an in-memory store through `AppDependencies.open(LaunchOptions(usesInMemoryStore: true))`.
+- `minimumScaleFactor` on its own shrinks text that has room; see `AmountText` for the `ViewThatFits` pattern.
 - Command-line builds do not update `Localizable.xcstrings`. Add new keys by hand.
 - `CoreData: error` lines in package test output come from the corrupt-file test.
 - `AppearanceModel` is owned by `PocketLedgerApp`, not `AppDependencies` as architecture 6.4 describes. Task 4.8 has to pass it to Settings.
 
 ## Carried over from the Phase 2 review
 
-- Large amounts can still truncate at accessibility text sizes (`AmountText`, `CurrencySummaryCard`, the gallery rows): allow two lines and stack name and amount.
+- Very large amounts may still truncate at accessibility text sizes. Rows with a title and an amount must use `TitleAmountLayout`.
 - Launch: delay the spinner briefly and crossfade to the content.
 - `DayClock` is not yet passed to any screen (Phase 4).
 - The launch failure screen has no UI test.
