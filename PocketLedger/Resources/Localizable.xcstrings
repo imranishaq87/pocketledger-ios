@@ -13,6 +13,12 @@
     "Activity" : {
 
     },
+    "Add transaction" : {
+
+    },
+    "Amount" : {
+
+    },
     "Amounts in different currencies cannot be combined." : {
 
     },
@@ -34,7 +40,16 @@
     "Built-in categories keep their original type." : {
 
     },
+    "Cancel" : {
+
+    },
     "Categories" : {
+
+    },
+    "Category" : {
+
+    },
+    "Choose a category" : {
 
     },
     "Choose a category of the same type." : {
@@ -49,7 +64,34 @@
     "Currency" : {
 
     },
+    "Date" : {
+
+    },
+    "Delete" : {
+
+    },
+    "Delete transaction" : {
+
+    },
+    "Delete transaction?" : {
+
+    },
+    "Description (optional)" : {
+
+    },
+    "Discard" : {
+
+    },
+    "Discard changes?" : {
+
+    },
     "Dismiss" : {
+
+    },
+    "Done" : {
+
+    },
+    "Edit transaction" : {
 
     },
     "Enter a name of up to 40 characters." : {
@@ -64,6 +106,9 @@
     "Enter one decimal separator." : {
 
     },
+    "Expense" : {
+
+    },
     "Expenses" : {
 
     },
@@ -73,7 +118,19 @@
     "Income" : {
 
     },
+    "It may have been deleted." : {
+
+    },
+    "Keep editing" : {
+
+    },
     "Next month" : {
+
+    },
+    "No expense categories yet. Create one first." : {
+
+    },
+    "No income categories yet. Create one first." : {
 
     },
     "Nothing has been deleted. Free some storage space if needed, then try again." : {
@@ -86,6 +143,9 @@
 
     },
     "Retry" : {
+
+    },
+    "Save" : {
 
     },
     "Settings" : {
@@ -127,10 +187,19 @@
     "This category still has transactions, so it is kept." : {
 
     },
+    "This removes the transaction from this device." : {
+
+    },
     "This transaction no longer exists." : {
 
     },
     "Today" : {
+
+    },
+    "Transaction not found" : {
+
+    },
+    "Type" : {
 
     },
     "Use at most %lld decimal places for %@." : {

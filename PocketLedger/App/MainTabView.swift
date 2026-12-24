@@ -29,6 +29,7 @@ struct MainTabView: View {
 
     @State private var selection = AppTab.home
     @State private var dayClock: DayClock
+    @State private var editor: EditorRoute?
     @Environment(\.scenePhase) private var scenePhase
 
     init(dependencies: AppDependencies) {
@@ -45,9 +46,17 @@ struct MainTabView: View {
                         Color.canvas
                             .ignoresSafeArea()
                             .navigationTitle(tab.title)
+                            .toolbar {
+                                if tab == .home || tab == .activity {
+                                    Button("Add transaction", systemImage: "plus") { editor = .new }
+                                }
+                            }
                     }
                 }
             }
+        }
+        .sheet(item: $editor) { route in
+            TransactionEditorView(route: route, dependencies: dependencies)
         }
         .task { await dayClock.observe(.NSCalendarDayChanged) }
         .task { await dayClock.observe(.NSSystemTimeZoneDidChange) }
