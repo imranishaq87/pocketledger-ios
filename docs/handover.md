@@ -79,7 +79,6 @@ Last results:
 
 - Very large amounts may still truncate at accessibility text sizes. Rows with a title and an amount must use `TitleAmountLayout`.
 - Launch: delay the spinner briefly and crossfade to the content.
-- `DayClock` is not yet passed to any screen (Phase 4).
 - The launch failure screen has no UI test.
 - ADRs other than 0003 still say "proposed" (task 5.5).
 
