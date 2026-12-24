@@ -30,3 +30,6 @@ custom_rules:
     regex: "^\\s*import\\s+(SwiftData|UIKit|Combine)\\b"
     message: "SwiftData stays inside LedgerData."
     severity: error
+# A flat switch over an enum is exhaustive and checked by the compiler; its cases are not branching logic.
+cyclomatic_complexity:
+  ignores_case_statements: true

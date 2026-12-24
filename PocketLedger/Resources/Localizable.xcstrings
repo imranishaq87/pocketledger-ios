@@ -1,21 +1,163 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "Activity": {},
-    "Balance": {},
-    "Balance %@. Income %@. Expenses %@.": {},
-    "Budgets": {},
-    "Categories": {},
-    "Dismiss": {},
-    "Expenses": {},
-    "Home": {},
-    "Income": {},
-    "Next month": {},
-    "Nothing has been deleted. Free some storage space if needed, then try again.": {},
-    "Previous month": {},
-    "Retry": {},
-    "Settings": {},
-    "Your ledger could not be opened": {}
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ has no decimal places." : {
+
+    },
+    "A budget cannot be negative." : {
+
+    },
+    "A saved record is damaged. Nothing has been changed." : {
+
+    },
+    "Activity" : {
+
+    },
+    "Amounts in different currencies cannot be combined." : {
+
+    },
+    "Balance" : {
+
+    },
+    "Balance %@. Income %@. Expenses %@." : {
+
+    },
+    "Budgets" : {
+
+    },
+    "Budgets apply to expense categories only." : {
+
+    },
+    "Built-in categories cannot be deleted." : {
+
+    },
+    "Built-in categories keep their original type." : {
+
+    },
+    "Categories" : {
+
+    },
+    "Choose a category of the same type." : {
+
+    },
+    "Choose a supported currency." : {
+
+    },
+    "Choose an icon and a color." : {
+
+    },
+    "Currency" : {
+
+    },
+    "Dismiss" : {
+
+    },
+    "Enter a name of up to 40 characters." : {
+
+    },
+    "Enter a positive amount." : {
+
+    },
+    "Enter an amount greater than zero." : {
+
+    },
+    "Enter one decimal separator." : {
+
+    },
+    "Expenses" : {
+
+    },
+    "Home" : {
+
+    },
+    "Income" : {
+
+    },
+    "Next month" : {
+
+    },
+    "Nothing has been deleted. Free some storage space if needed, then try again." : {
+
+    },
+    "Please try again." : {
+
+    },
+    "Previous month" : {
+
+    },
+    "Retry" : {
+
+    },
+    "Settings" : {
+
+    },
+    "That amount is too large." : {
+
+    },
+    "That could not be done" : {
+
+    },
+    "The description can be up to 280 characters." : {
+
+    },
+    "The record is not valid. Please try again." : {
+
+    },
+    "The type cannot change while transactions or budgets use this category." : {
+
+    },
+    "These amounts are too large to total." : {
+
+    },
+    "This budget no longer exists." : {
+
+    },
+    "This category already has a budget for %@." : {
+
+    },
+    "This category is used by a budget. Delete the budget first." : {
+
+    },
+    "This category is used by transactions and budgets, so it is kept." : {
+
+    },
+    "This category no longer exists." : {
+
+    },
+    "This category still has transactions, so it is kept." : {
+
+    },
+    "This transaction no longer exists." : {
+
+    },
+    "Today" : {
+
+    },
+    "Use at most %lld decimal places for %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Use at most %1$lld decimal places for %2$@."
+          }
+        }
+      }
+    },
+    "Use only digits and a decimal separator." : {
+
+    },
+    "Yesterday" : {
+
+    },
+    "Your change could not be saved. Please try again." : {
+
+    },
+    "Your ledger could not be opened" : {
+
+    },
+    "Your ledger could not be shown" : {
+
+    }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }
