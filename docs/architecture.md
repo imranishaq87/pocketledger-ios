@@ -212,6 +212,7 @@ The three repository conformances are extensions in separate files. One actor ow
 | Predicates | Limited expressions; enums and computed properties fail, some only at runtime | Predicates compare stored scalars with captured constants. Text search runs in the domain. |
 | Opening a newer store with an older schema | Opened without error (probed), so an older build could run on newer data and drop fields | Old builds must not be installed over new ones; noted in release docs. |
 | Corrupt file | Opening throws and leaves the file untouched (probed) | Recovery screen (DB-10) |
+| Creating containers concurrently | Core Data crashed while generating index triggers in 5 of 30 parallel test runs | `LedgerStore.open` creates containers one at a time (none in 60 runs since) |
 | Store errors are opaque | `loadIssueModelContainer` with no detail | Log the underlying error with `Logger`, mark it private, show general copy. |
 
 ### 5.4 Migrations

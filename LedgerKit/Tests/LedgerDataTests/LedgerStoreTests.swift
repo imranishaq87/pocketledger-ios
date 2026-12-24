@@ -4,13 +4,13 @@ import SwiftData
 import Testing
 @testable import LedgerData
 
-private func record(id: String) -> CategoryRecord {
+private func categoryRecord(id: String) -> CategoryRecord {
     CategoryRecord(id: id, name: "Food", typeCode: "EXPENSE", iconKey: "utensils", colorKey: "amber", isBuiltIn: true)
 }
 
 extension LedgerStore {
     fileprivate func insertCategory(id: String) throws(LedgerError) {
-        try write { $0.insert(record(id: id)) }
+        try write { $0.insert(categoryRecord(id: id)) }
     }
 
     fileprivate func categoryIDs() throws(LedgerError) -> [String] {
@@ -19,7 +19,7 @@ extension LedgerStore {
 
     fileprivate func insertThenFail(with error: any Error) throws(LedgerError) {
         try write { context in
-            context.insert(record(id: "discarded"))
+            context.insert(categoryRecord(id: "discarded"))
             throw error
         }
     }
@@ -51,7 +51,7 @@ private func withTemporaryDirectory(_ body: (URL) async throws -> Void) async th
                 try await store.insertCategory(id: "kept")
             }
             let reopened = try await LedgerStore.open(.file(file))
-            #expect(try await reopened.categoryIDs() == ["kept"])
+            #expect(try await reopened.categoryIDs().filter { !$0.hasPrefix("cat_") } == ["kept"])
         }
     }
 
@@ -79,7 +79,7 @@ private func withTemporaryDirectory(_ body: (URL) async throws -> Void) async th
 
         store.broadcaster.finish()
         #expect(await events.next() == nil)
-        #expect(try await store.categoryIDs().isEmpty)
+        #expect(try await store.categoryIDs().allSatisfy { $0.hasPrefix("cat_") })
     }
 
     @Test func everyCommittedWriteSendsAnEvent() async throws {

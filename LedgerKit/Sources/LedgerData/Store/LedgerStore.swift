@@ -2,6 +2,7 @@ import Foundation
 import LedgerDomain
 import OSLog
 import SwiftData
+import Synchronization
 
 /// The only owner of the SwiftData container. Model objects never leave this actor.
 ///
@@ -11,6 +12,8 @@ public actor LedgerStore: LedgerChanges {
     private let container: ModelContainer
     nonisolated let broadcaster = ChangeBroadcaster()
     private static let logger = Logger(subsystem: "com.imranishaq.pocketledger", category: "store")
+    // Core Data crashes if two containers with these indexes are created at the same moment.
+    private static let opening = Mutex(())
 
     public nonisolated var unownedExecutor: UnownedSerialExecutor {
         queue.asUnownedSerialExecutor()
@@ -25,12 +28,17 @@ public actor LedgerStore: LedgerChanges {
     public static func open(_ location: StoreLocation) async throws(LedgerError) -> LedgerStore {
         do {
             let schema = Schema(versionedSchema: LedgerSchemaV1.self)
-            let container = try ModelContainer(
-                for: schema,
-                migrationPlan: LedgerMigrationPlan.self,
-                configurations: [configuration(for: location, schema: schema)]
-            )
-            return LedgerStore(container: container)
+            let configuration = try configuration(for: location, schema: schema)
+            let container = try opening.withLock { _ in
+                try ModelContainer(
+                    for: schema,
+                    migrationPlan: LedgerMigrationPlan.self,
+                    configurations: [configuration]
+                )
+            }
+            let store = LedgerStore(container: container)
+            try await store.seedBuiltInCategories()
+            return store
         } catch {
             logger.error("Opening the store failed: \(String(describing: error), privacy: .private)")
             throw .storage(.open)
