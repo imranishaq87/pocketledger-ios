@@ -22,6 +22,8 @@ struct MonthPager: View {
             Spacer()
             button("Next month", symbol: "chevron.forward", action: next)
         }
+        // A navigation control, not reading content: it stops growing before it crowds the screen.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .padding(Metrics.tightSpacing)
         .background(Color.cardSurface, in: .capsule)
         .sensoryFeedback(.selection, trigger: title)

@@ -42,9 +42,9 @@ struct DesignGallery: View {
         return HStack(spacing: Metrics.spacing) {
             CategoryBadge(style: style)
             VStack(spacing: Metrics.smallSpacing) {
-                HStack {
+                TitleAmountLayout {
                     Text(verbatim: name).font(.body.weight(.medium))
-                    Spacer()
+                } amount: {
                     AmountText(text: amount).font(.system(.body, design: .rounded, weight: .semibold))
                 }
                 ProgressBar(fraction: fraction, color: style.color)
