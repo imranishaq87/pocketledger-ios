@@ -63,7 +63,7 @@ struct ActivityScreen: View {
                 .listRowInsets(EdgeInsets())
             }
             ForEach(content.sections) { section in
-                Section(section.title) {
+                Section {
                     ForEach(section.rows, id: \.id) { transaction in
                         Button {
                             edit(.edit(transaction.id))
@@ -72,6 +72,9 @@ struct ActivityScreen: View {
                         }
                         .buttonStyle(.plain)
                     }
+                } header: {
+                    Text(verbatim: section.title)
+                        .foregroundStyle(Color.secondaryText)
                 }
             }
         }
@@ -79,7 +82,7 @@ struct ActivityScreen: View {
         .scrollContentBackground(.hidden)
         .scrollDismissesKeyboard(.immediately)
         // Animating the differences of a very long list would itself stall the screen.
-        .ledgerAnimation(value: content.visible.count < 500 ? content.visible : [])
+        .ledgerAnimation(value: content.all.count < 500 ? content.visible : [])
         .overlay {
             if content.all.isEmpty {
                 empty

@@ -1,6 +1,6 @@
 # PocketLedger for iOS
 
-A personal ledger for iPhone: record income and expenses, set monthly budgets and see where the money went. Data is stored on the device. There is no account, sync or analytics.
+A personal ledger for iPhone: record income and expenses, set monthly budgets and see where the money went. Data is stored on the device, and is included in the device's normal backups. There is no account, sync or analytics.
 
 | Home, light | Home, dark | Activity |
 | --- | --- | --- |

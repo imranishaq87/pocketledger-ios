@@ -64,7 +64,7 @@ Never delete or recreate a store that fails to open. The app shows a recovery sc
 
 ## Performance
 
-Measured with 10,000 transactions on the iOS 18.3 simulator (Intel Mac, Debug build): a search holds the screen for about 110 ms, clearing a filter 45 ms, changing month 10 ms. The first load takes about 2.4 s behind a spinner, off the main thread. To repeat:
+Measured with 10,000 transactions on the iOS 18.3 simulator (Intel Mac, Debug build): the screen models' own work takes about 110 ms for a search (just over the 100 ms target), 45 ms to clear a filter and 10 ms to change month. List drawing is not included and has not been measured, nor has a Release build on a device. The first load takes about 2.4 s behind a spinner, off the main thread. To repeat:
 
 ```bash
 TEST_RUNNER_PERFORMANCE=1 xcodebuild test -project PocketLedger.xcodeproj -scheme PocketLedger -destination "platform=iOS Simulator,name=iPhone 16" -only-testing:PocketLedgerTests/PerformanceTests

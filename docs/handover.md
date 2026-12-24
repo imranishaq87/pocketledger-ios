@@ -11,15 +11,17 @@ Last updated: 24 December 2026.
 | 1 Audit and architecture | Done, tag `phase-1` |
 | 2 Foundation | Done, tag `phase-2` (tasks tagged `phase-2-task-2.1` to `2.5`) |
 | 3 Domain and data | Done, tag `phase-3` (tasks tagged `phase-3-task-3.1` to `3.9`) |
-| 4 Screens | Done, tag `phase-4` (tasks tagged `phase-4-task-4.1` to `4.10`). **Next: Phase 5** |
-| 5 Quality and release | Not started |
+| 4 Screens | Done, tag `phase-4` (tasks tagged `phase-4-task-4.1` to `4.10`). |
+| 5 Quality and release | Done, tag `phase-5` (tasks tagged `phase-5-task-5.1` to `5.5`). Release approval is the owner's |
 
-The app launches to five tabs with empty screens. The design gallery has been checked on an iOS 18.3 simulator in light, dark and the largest text size (`phase-2-design-review`). The owner approved this design direction on 24 December 2026.
+All screens are built. The owner approved the design direction on 24 December 2026.
 
 ## Start here
 
-1. Phase 5 in [implementation-plan.md](implementation-plan.md).
-2. Still needed from the owner: signing team, licence, app icon.
+Waiting on the owner:
+
+1. Approve the app icon and the release.
+2. Apple signing team and a licence, both needed before distribution. See [release.md](release.md).
 
 ## Rules from the owner
 
@@ -75,12 +77,12 @@ Last results:
 - `CoreData: error` lines in package test output come from the corrupt-file test.
 - `AppearanceModel` is owned by `PocketLedgerApp`, not `AppDependencies` as architecture 6.4 describes. Task 4.8 has to pass it to Settings.
 
-## Carried over from the Phase 2 review
+## Known gaps
 
-- Very large amounts may still truncate at accessibility text sizes. Rows with a title and an amount must use `TitleAmountLayout`.
-- Launch: delay the spinner briefly and crossfade to the content.
+- ADR 0010 stays "proposed": view models take `AppDependencies` rather than single protocols.
 - The launch failure screen has no UI test.
-- ADRs other than 0003 still say "proposed" (task 5.5).
+- Speed is measured only for the screen models in a Debug simulator build; search takes about 110 ms against a 100 ms target.
+- Text size and clipping are checked from `ScreenTourTests` screenshots, not by the automated audit. VoiceOver has not been tried by hand.
 
 ## Open decisions
 
@@ -88,4 +90,3 @@ Work is proceeding on the recommended defaults in the plan's open questions.
 
 - PKR, IDR and similar use two decimals (ISO 4217), as recommended. Changing this after release needs a data migration.
 - Before distribution: signing team (bundle id is `com.imranishaq.pocketledger`) and licence.
-- Phase 5: app icon approval.

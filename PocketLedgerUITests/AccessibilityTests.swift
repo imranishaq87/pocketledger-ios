@@ -1,6 +1,6 @@
 import XCTest
 
-/// The system audit on every screen, in both appearances.
+/// The system audit on the five tabs and the transaction editor, in both appearances.
 final class AccessibilityTests: XCTestCase {
     override func setUp() {
         continueAfterFailure = true
@@ -50,8 +50,11 @@ final class AccessibilityTests: XCTestCase {
         if ["Bills", "Food", "Other", "Transport"].contains(element.label), element.frame.height > 60 { return true }
         // The system's own search field, and its full-width list section headers.
         if element.elementType == .searchField { return true }
-        return element.frame.height > 43 && element.frame.width >= 340
+        return element.elementType == .staticText && Self.systemHeaders.contains(element.label.lowercased())
     }
+
+    /// The system's own list section headers, whose colour is Apple's.
+    private static let systemHeaders: Set = ["expense", "income", "category", "about", "appearance"]
 
     @MainActor
     private func auditEveryScreen(appearance: String) {

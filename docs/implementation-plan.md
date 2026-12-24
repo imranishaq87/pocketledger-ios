@@ -170,3 +170,11 @@ Work can start on the recommended defaults. Q1 is needed before distribution; Q2
 | Q4 | Keep `USD` as the default currency, or use the device region's currency? | Keep `USD` for parity |
 | Q5 | Which licence for the public repository? Android has none. | Add none until decided; all rights are then reserved |
 | Q6 | App icon: supply artwork, or approve a simple original one in phase 5? | Simple original icon, submitted for approval |
+
+## Deviations recorded at sign-off
+
+| Audit ID | What differs |
+| --- | --- |
+| CAT-16 | An empty category list shows empty sections rather than a failed state. Built-ins cannot be deleted, so it cannot be reached. |
+| TXN-07 | Date pickers start in 1583, because Foundation shows earlier dates in the Julian calendar. |
+| MON-10 | Negative amounts always use the minus sign U+2212, whatever the locale. |

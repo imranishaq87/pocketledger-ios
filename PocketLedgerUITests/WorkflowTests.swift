@@ -193,8 +193,12 @@ final class WorkflowTests: XCTestCase {
         // Swiping the sheet away cancels on every iOS version; the picker's buttons differ between them.
         let picker = app.navigationBars["FullDocumentManagerViewControllerNavigationBar"]
         XCTAssertTrue(picker.waitForExistence(timeout: 30))
-        picker.swipeDown(velocity: .fast)
-        XCTAssertTrue(picker.waitForNonExistence(timeout: 10))
+        // The picker is another process and can ignore a swipe while it is still settling.
+        for _ in 0..<3 where picker.exists {
+            picker.swipeDown(velocity: .fast)
+            _ = picker.waitForNonExistence(timeout: 5)
+        }
+        XCTAssertFalse(picker.exists, "the picker did not close")
         XCTAssertTrue(app.navigationBars["Activity"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Exported'")).firstMatch.exists)
     }
