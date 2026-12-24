@@ -58,6 +58,13 @@ final class BudgetsViewModel {
     var canShowPrevious: Bool { month.previous != nil }
     var canShowNext: Bool { month.next != nil }
 
+    /// Called before the first load; an unreadable value leaves the current month.
+    func restore(monthKey: Int) {
+        if let stored = try? YearMonth(key: monthKey) {
+            month = stored
+        }
+    }
+
     func showPrevious() async { await show(month.previous) }
     func showNext() async { await show(month.next) }
 

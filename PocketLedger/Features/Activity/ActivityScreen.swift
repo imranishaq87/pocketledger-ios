@@ -8,6 +8,7 @@ struct ActivityScreen: View {
     @State private var model: ActivityViewModel
     @State private var export = ExportModel()
     @State private var showsFilters = false
+    @SceneStorage("activity.filter") private var storedFilter = ""
 
     init(dependencies: AppDependencies, today: LedgerDate, edit: @escaping (EditorRoute) -> Void) {
         self.today = today
@@ -21,7 +22,11 @@ struct ActivityScreen: View {
             .navigationTitle("Activity")
             .searchable(text: $model.filter.text, prompt: "Search description or category")
             .toolbar { toolbar }
-            .task { await model.observe() }
+            .task {
+                model.restore(storedFilter)
+                await model.observe()
+            }
+            .onChange(of: model.filter) { storedFilter = StoredFilter.encode(model.filter) }
             .onChange(of: today, initial: true) { model.today = today }
             .sheet(isPresented: $showsFilters) {
                 if case .loaded(let content) = model.state {

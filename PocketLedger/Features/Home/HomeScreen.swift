@@ -6,6 +6,7 @@ struct HomeScreen: View {
     let edit: (EditorRoute) -> Void
 
     @State private var model: HomeViewModel
+    @SceneStorage("home.month") private var storedMonth = 0
 
     init(dependencies: AppDependencies, today: LedgerDate, edit: @escaping (EditorRoute) -> Void) {
         self.today = today
@@ -34,7 +35,11 @@ struct HomeScreen: View {
         .toolbar {
             Button("Add transaction", systemImage: "plus") { edit(.new) }
         }
-        .task { await model.observe() }
+        .task {
+            model.restore(monthKey: storedMonth)
+            await model.observe()
+        }
+        .onChange(of: model.month) { storedMonth = model.month.key }
         .onChange(of: today, initial: true) { model.today = today }
     }
 

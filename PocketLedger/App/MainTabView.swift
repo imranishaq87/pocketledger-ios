@@ -26,14 +26,16 @@ enum AppTab: String, CaseIterable {
 
 struct MainTabView: View {
     let dependencies: AppDependencies
+    let appearance: AppearanceModel
 
-    @State private var selection = AppTab.home
+    @SceneStorage("selectedTab") private var selection = AppTab.home
     @State private var dayClock: DayClock
     @State private var editor: EditorRoute?
     @Environment(\.scenePhase) private var scenePhase
 
-    init(dependencies: AppDependencies) {
+    init(dependencies: AppDependencies, appearance: AppearanceModel) {
         self.dependencies = dependencies
+        self.appearance = appearance
         _dayClock = State(initialValue: DayClock(clock: dependencies.clock))
     }
 
@@ -48,11 +50,8 @@ struct MainTabView: View {
             BudgetsScreen(dependencies: dependencies)
         case .categories:
             CategoriesScreen(dependencies: dependencies)
-        default:
-            // Replaced by the other feature screens as they are built.
-            Color.canvas
-                .ignoresSafeArea()
-                .navigationTitle(tab.title)
+        case .settings:
+            SettingsScreen(appearance: appearance)
         }
     }
 

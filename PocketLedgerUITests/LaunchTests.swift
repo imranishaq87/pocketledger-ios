@@ -4,7 +4,7 @@ final class LaunchTests: XCTestCase {
     @MainActor
     func testLaunchShowsTheFiveTabsStartingOnHome() {
         let app = XCUIApplication()
-        app.launchArguments = ["-ledger-in-memory"]
+        app.launchArguments = ["-ledger-in-memory", "-ApplePersistenceIgnoreState", "YES"]
         app.launch()
 
         let tabs = app.tabBars.buttons

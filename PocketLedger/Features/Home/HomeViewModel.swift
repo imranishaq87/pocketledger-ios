@@ -24,6 +24,10 @@ final class HomeViewModel {
     var canShowPrevious: Bool { month.previous != nil }
     var canShowNext: Bool { month.next != nil }
 
+    func restore(monthKey: Int) {
+        show(try? YearMonth(key: monthKey))
+    }
+
     func showPrevious() { show(month.previous) }
     func showNext() { show(month.next) }
 

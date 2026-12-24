@@ -23,6 +23,9 @@
     "A saved record is damaged. Nothing has been changed." : {
 
     },
+    "About" : {
+
+    },
     "Activity" : {
 
     },
@@ -51,6 +54,9 @@
 
     },
     "Any date" : {
+
+    },
+    "Appearance" : {
 
     },
     "Balance" : {
@@ -104,6 +110,9 @@
     "Choose an icon and a color." : {
 
     },
+    "Choose how PocketLedger looks on this device." : {
+
+    },
     "Circle" : {
 
     },
@@ -126,6 +135,9 @@
 
     },
     "Cutlery" : {
+
+    },
+    "Dark" : {
 
     },
     "Date" : {
@@ -279,6 +291,9 @@
     "Left %@" : {
 
     },
+    "Light" : {
+
+    },
     "Name" : {
 
     },
@@ -366,6 +381,9 @@
     "Spending counts expense transactions in the budget currency only." : {
 
     },
+    "System" : {
+
+    },
     "Tag" : {
 
     },
@@ -426,6 +444,9 @@
     "Transaction not found" : {
 
     },
+    "Transactions, categories, and budgets stay on this device. Amounts keep the currency you enter, and totals are never mixed." : {
+
+    },
     "Try a different search or clear the filters." : {
 
     },
@@ -443,6 +464,9 @@
       }
     },
     "Use only digits and a decimal separator." : {
+
+    },
+    "Version" : {
 
     },
     "Wallet" : {

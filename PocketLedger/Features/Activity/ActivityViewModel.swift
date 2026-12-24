@@ -50,6 +50,13 @@ final class ActivityViewModel {
         }
     }
 
+    /// Ignores a value that cannot be read.
+    func restore(_ stored: String) {
+        if let restored = StoredFilter.decode(stored), restored != filter {
+            filter = restored
+        }
+    }
+
     func clearFilters() {
         filter = TransactionFilter()
     }

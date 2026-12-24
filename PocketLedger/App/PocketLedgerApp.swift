@@ -22,10 +22,10 @@ struct PocketLedgerApp: App {
         if ProcessInfo.processInfo.arguments.contains("-design-gallery") {
             DesignGallery()
         } else {
-            RootView(launch: launch)
+            RootView(launch: launch, appearance: appearance)
         }
         #else
-        RootView(launch: launch)
+        RootView(launch: launch, appearance: appearance)
         #endif
     }
 }

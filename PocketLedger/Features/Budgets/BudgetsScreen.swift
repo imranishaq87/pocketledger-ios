@@ -5,6 +5,7 @@ struct BudgetsScreen: View {
     private let dependencies: AppDependencies
     @State private var model: BudgetsViewModel
     @State private var form: BudgetRoute?
+    @SceneStorage("budgets.month") private var storedMonth = 0
 
     init(dependencies: AppDependencies) {
         self.dependencies = dependencies
@@ -34,7 +35,11 @@ struct BudgetsScreen: View {
         .sheet(item: $form) { route in
             BudgetFormView(route: route, dependencies: dependencies)
         }
-        .task { await model.observe() }
+        .task {
+            model.restore(monthKey: storedMonth)
+            await model.observe()
+        }
+        .onChange(of: model.month) { storedMonth = model.month.key }
     }
 
     @ViewBuilder
