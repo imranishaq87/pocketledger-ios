@@ -12,16 +12,15 @@ Last updated: 24 December 2026.
 | 2 Foundation | Done, tag `phase-2` (tasks tagged `phase-2-task-2.1` to `2.5`) |
 | 3 Domain and data | Done, tag `phase-3` (tasks tagged `phase-3-task-3.1` to `3.9`) |
 | 4 Screens | Done, tag `phase-4` (tasks tagged `phase-4-task-4.1` to `4.10`). |
-| 5 Quality and release | Done, tag `phase-5` (tasks tagged `phase-5-task-5.1` to `5.5`). Release approval is the owner's |
+| 5 Quality and release | Done, tag `phase-5` (tasks tagged `phase-5-task-5.1` to `5.6`). The owner approved the app icon and release 0.1.0 (tag `v0.1.0`) on 24 December 2026 |
 
 All screens are built. The owner approved the design direction on 24 December 2026.
 
 ## Start here
 
-Waiting on the owner:
+Release 0.1.0 is approved. Waiting on the owner before it can be distributed: an Apple signing team and a licence. See [release.md](release.md).
 
-1. Approve the app icon and the release.
-2. Apple signing team and a licence, both needed before distribution. See [release.md](release.md).
+The version 1 store has now shipped as 0.1.0: never regenerate `ledger-v1.store`, and change the schema only through a new version.
 
 ## Rules from the owner
 
