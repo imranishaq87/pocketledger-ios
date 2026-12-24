@@ -33,3 +33,12 @@ extension AppDependencies {
         ))
     }
 }
+
+/// Yields until `condition` holds, failing after two seconds.
+func waitUntil(_ condition: () -> Bool) async throws {
+    let deadline = ContinuousClock.now + .seconds(2)
+    while !condition() {
+        try #require(ContinuousClock.now < deadline, "condition never held")
+        try await Task.sleep(for: .milliseconds(5))
+    }
+}

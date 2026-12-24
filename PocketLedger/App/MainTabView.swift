@@ -37,20 +37,30 @@ struct MainTabView: View {
         _dayClock = State(initialValue: DayClock(clock: dependencies.clock))
     }
 
+    @ViewBuilder
+    private func screen(_ tab: AppTab) -> some View {
+        switch tab {
+        case .activity:
+            ActivityScreen(dependencies: dependencies, today: dayClock.today) { editor = $0 }
+        default:
+            // Replaced by the other feature screens as they are built.
+            Color.canvas
+                .ignoresSafeArea()
+                .navigationTitle(tab.title)
+                .toolbar {
+                    if tab == .home {
+                        Button("Add transaction", systemImage: "plus") { editor = .new }
+                    }
+                }
+        }
+    }
+
     var body: some View {
         TabView(selection: $selection) {
             ForEach(AppTab.allCases, id: \.self) { tab in
                 Tab(tab.title, systemImage: tab.symbol, value: tab) {
                     NavigationStack {
-                        // Replaced by the feature screens in the next phases.
-                        Color.canvas
-                            .ignoresSafeArea()
-                            .navigationTitle(tab.title)
-                            .toolbar {
-                                if tab == .home || tab == .activity {
-                                    Button("Add transaction", systemImage: "plus") { editor = .new }
-                                }
-                            }
+                        screen(tab)
                     }
                 }
             }

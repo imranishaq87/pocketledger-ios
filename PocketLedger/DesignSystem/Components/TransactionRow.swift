@@ -32,3 +32,15 @@ struct TransactionRow: View {
         .accessibilityValue(Text(verbatim: subtitle))
     }
 }
+
+extension TransactionRow {
+    init(_ content: TransactionRowContent) {
+        self.init(
+            style: CategoryStyle(iconKey: content.iconKey, colorKey: content.colorKey),
+            title: content.title,
+            subtitle: content.subtitle,
+            amount: content.amount,
+            isIncome: content.isIncome
+        )
+    }
+}

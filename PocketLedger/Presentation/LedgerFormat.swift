@@ -30,7 +30,8 @@ nonisolated struct LedgerFormat: Sendable {
         guard transaction.type == .expense, let negated = try? transaction.amount.negated() else {
             return amount(transaction.amount)
         }
-        return amount(negated)
+        // A true minus sign, which is wider than a hyphen and read correctly.
+        return amount(negated).replacingOccurrences(of: "-", with: "\u{2212}")
     }
 
     /// The amount as a form field shows it: no code or grouping, with the locale's decimal separator.

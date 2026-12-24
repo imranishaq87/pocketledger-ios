@@ -16,10 +16,16 @@
     "Add transaction" : {
 
     },
+    "All" : {
+
+    },
     "Amount" : {
 
     },
     "Amounts in different currencies cannot be combined." : {
+
+    },
+    "Any date" : {
 
     },
     "Balance" : {
@@ -61,10 +67,25 @@
     "Choose an icon and a color." : {
 
     },
+    "Clear From" : {
+
+    },
+    "Clear To" : {
+
+    },
+    "Clear filters" : {
+
+    },
+    "Could not write the export file" : {
+
+    },
     "Currency" : {
 
     },
     "Date" : {
+
+    },
+    "Dates" : {
 
     },
     "Delete" : {
@@ -112,10 +133,50 @@
     "Expenses" : {
 
     },
+    "Export" : {
+
+    },
+    "Export all" : {
+
+    },
+    "Export current view" : {
+
+    },
+    "Exported %lld transactions" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Exported %lld transaction"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Exported %lld transactions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Filters" : {
+
+    },
+    "From" : {
+
+    },
     "Home" : {
 
     },
     "Income" : {
+
+    },
+    "Income and expenses you add will appear here." : {
 
     },
     "It may have been deleted." : {
@@ -133,7 +194,19 @@
     "No income categories yet. Create one first." : {
 
     },
+    "No matching transactions" : {
+
+    },
+    "No transactions yet" : {
+
+    },
     "Nothing has been deleted. Free some storage space if needed, then try again." : {
+
+    },
+    "Off" : {
+
+    },
+    "On" : {
 
     },
     "Please try again." : {
@@ -146,6 +219,9 @@
 
     },
     "Save" : {
+
+    },
+    "Search description or category" : {
 
     },
     "Settings" : {
@@ -193,10 +269,16 @@
     "This transaction no longer exists." : {
 
     },
+    "To" : {
+
+    },
     "Today" : {
 
     },
     "Transaction not found" : {
+
+    },
+    "Try a different search or clear the filters." : {
 
     },
     "Type" : {
