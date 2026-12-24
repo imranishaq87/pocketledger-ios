@@ -9,12 +9,12 @@ struct ProgressBar: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// The filled share of a budget: full when there is no percentage.
-    static func fraction(percentUsed: Int?) -> Double {
+    nonisolated static func fraction(percentUsed: Int?) -> Double {
         guard let percentUsed else { return 1 }
         return clamped(Double(percentUsed) / 100)
     }
 
-    static func clamped(_ value: Double) -> Double {
+    nonisolated static func clamped(_ value: Double) -> Double {
         value.isNaN ? 0 : min(max(value, 0), 1)
     }
 

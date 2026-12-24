@@ -4,6 +4,19 @@
     "%@ has no decimal places." : {
 
     },
+    "%@ of %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$@"
+          }
+        }
+      }
+    },
+    "%lld%% used" : {
+
+    },
     "A budget cannot be negative." : {
 
     },
@@ -13,10 +26,22 @@
     "Activity" : {
 
     },
+    "Add a monthly budget for an expense category." : {
+
+    },
+    "Add budget" : {
+
+    },
+    "Add category" : {
+
+    },
     "Add transaction" : {
 
     },
     "All" : {
+
+    },
+    "Amber" : {
 
     },
     "Amount" : {
@@ -34,6 +59,12 @@
     "Balance %@. Income %@. Expenses %@." : {
 
     },
+    "Blue" : {
+
+    },
+    "Briefcase" : {
+
+    },
     "Budgets" : {
 
     },
@@ -46,7 +77,13 @@
     "Built-in categories keep their original type." : {
 
     },
+    "Built-in categories keep their type and cannot be deleted." : {
+
+    },
     "Cancel" : {
+
+    },
+    "Car" : {
 
     },
     "Categories" : {
@@ -67,6 +104,9 @@
     "Choose an icon and a color." : {
 
     },
+    "Circle" : {
+
+    },
     "Clear From" : {
 
     },
@@ -76,10 +116,16 @@
     "Clear filters" : {
 
     },
+    "Color" : {
+
+    },
     "Could not write the export file" : {
 
     },
     "Currency" : {
+
+    },
+    "Cutlery" : {
 
     },
     "Date" : {
@@ -89,6 +135,18 @@
 
     },
     "Delete" : {
+
+    },
+    "Delete budget" : {
+
+    },
+    "Delete budget?" : {
+
+    },
+    "Delete category" : {
+
+    },
+    "Delete category?" : {
 
     },
     "Delete transaction" : {
@@ -112,6 +170,12 @@
     "Done" : {
 
     },
+    "Edit budget" : {
+
+    },
+    "Edit category" : {
+
+    },
     "Edit transaction" : {
 
     },
@@ -128,6 +192,12 @@
 
     },
     "Expense" : {
+
+    },
+    "Expense · Built-in" : {
+
+    },
+    "Expense · Custom" : {
 
     },
     "Expenses" : {
@@ -170,7 +240,19 @@
     "From" : {
 
     },
+    "Gift" : {
+
+    },
+    "Gray" : {
+
+    },
+    "Green" : {
+
+    },
     "Home" : {
+
+    },
+    "Icon" : {
 
     },
     "Income" : {
@@ -182,16 +264,37 @@
     "Income and expenses you add will appear here." : {
 
     },
+    "Income · Built-in" : {
+
+    },
+    "Income · Custom" : {
+
+    },
     "It may have been deleted." : {
 
     },
     "Keep editing" : {
 
     },
+    "Left %@" : {
+
+    },
+    "Name" : {
+
+    },
+    "New budget" : {
+
+    },
+    "New category" : {
+
+    },
     "Next month" : {
 
     },
     "No activity in %@" : {
+
+    },
+    "No budgets for %@" : {
 
     },
     "No expense categories yet. Create one first." : {
@@ -215,13 +318,31 @@
     "On" : {
 
     },
+    "Only a category without transactions or budgets can be deleted." : {
+
+    },
+    "Over budget" : {
+
+    },
+    "Over by %@" : {
+
+    },
     "Please try again." : {
 
     },
     "Previous month" : {
 
     },
+    "Purple" : {
+
+    },
+    "Receipt" : {
+
+    },
     "Recent" : {
+
+    },
+    "Red" : {
 
     },
     "Retry" : {
@@ -236,13 +357,28 @@
     "Settings" : {
 
     },
+    "Slate" : {
+
+    },
     "Spending" : {
+
+    },
+    "Spending counts expense transactions in the budget currency only." : {
+
+    },
+    "Tag" : {
+
+    },
+    "Teal" : {
 
     },
     "That amount is too large." : {
 
     },
     "That could not be done" : {
+
+    },
+    "The category and its transactions stay. Only this month's budget is removed." : {
 
     },
     "The description can be up to 280 characters." : {
@@ -307,6 +443,9 @@
       }
     },
     "Use only digits and a decimal separator." : {
+
+    },
+    "Wallet" : {
 
     },
     "Yesterday" : {

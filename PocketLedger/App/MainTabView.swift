@@ -44,6 +44,10 @@ struct MainTabView: View {
             HomeScreen(dependencies: dependencies, today: dayClock.today) { editor = $0 }
         case .activity:
             ActivityScreen(dependencies: dependencies, today: dayClock.today) { editor = $0 }
+        case .budgets:
+            BudgetsScreen(dependencies: dependencies)
+        case .categories:
+            CategoriesScreen(dependencies: dependencies)
         default:
             // Replaced by the other feature screens as they are built.
             Color.canvas
